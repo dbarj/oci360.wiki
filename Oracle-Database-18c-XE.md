@@ -1,6 +1,6 @@
-Preparing Oracle Database 18c XE for OCI360
+Installing Oracle Database 18c XE for OCI360
 
-OCI360 works over Oracle Database 18c XE. This article will show how to install and deploy an 18c XE for OCI360.
+OCI360 works over Oracle Database 18c XE. This section will show how to install and deploy an 18c XE for OCI360.
 
 ## Preparing the DB server ##
 
@@ -95,7 +95,8 @@ oracle-xe-18c.service is not a native service, redirecting to /sbin/chkconfig.
 Executing /sbin/chkconfig oracle-xe-18c on
 ```
 
-It is recommended to move the database to another mounting point to to decrease space used in /opt/. First, stop it and ensure there is no process running as oracle user.
+It is recommended to move the database to another mounting point to to decrease space used in /opt/.
+First, stop it and ensure there is no process running as oracle user:
 ```
 [ROOT]$ service oracle-xe-18c stop
 Shutting down Oracle Database instance XE.
@@ -130,7 +131,7 @@ Add to the oracle account the default database info to allow fast connection.
 
 Test connection:
 ```
-[ORACLE]$ sqlplus sys/oracle@localhost:1521/xepdb1 as sysdba
+[ORACLE]$ sqlplus sys/xxx@localhost:1521/xepdb1 as sysdba
 SQL*Plus: Release 18.0.0.0.0 - Production
 Version 18.4.0.0.0
 Copyright (c) 1982, 2018, Oracle.  All rights reserved.
