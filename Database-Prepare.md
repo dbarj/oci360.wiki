@@ -1,5 +1,13 @@
 Preparing Oracle Database for OCI360
 
+You can run OCI360 on any Oracle Database the meets the following pre-reqs:
+
+- Must be 12.2 or newer release (as DBMS_JSON is only available from this release).
+- COMPATIBLE parameter must be set to at least '12.2' (for Long Identifiers).
+- MAX_STRING_SIZE parameter must be set to EXTENDED (for DBMS_JSON.CREATE_VIEW procedure).
+
+If you don't have a database already available, you can create a [Oracle Database 18c XE](Oracle-Database-18c-XE) locally just for this tool.
+
 Enable Extended String for the pluggable database. This is required by OCI360.
 More details at https://docs.oracle.com/database/121/REFRN/GUID-D424D23B-0933-425F-BC69-9C0E6724693C.htm#REFRN10321.
 

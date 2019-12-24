@@ -32,7 +32,7 @@ The following object privileges are required:
 - EXECUTE ON SYS.DBMS_LOCK
 - EXECUTE ON SYS.UTL_FILE
 
-* SYS.UTL_FILE is required to read/write the JSON files from directories and load within DB tables.
+_PS: SYS.UTL_FILE is required to read/write the JSON files from directories and load within DB tables._
 
 ### Optional Privileges ###
 
