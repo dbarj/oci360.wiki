@@ -13,7 +13,7 @@ The following system privileges are required:
 ### Tablespace Quota ######
 
 You need to give to the user quota on his default tablespace:
-- ALTER USER XXX DEFAULT TABLESPACE USERS QUOTA UNLIMITED ON USERS;
+- ALTER USER XXX DEFAULT TABLESPACE YYY QUOTA UNLIMITED ON YYY;
 
 ### Object Privileges ###
 
@@ -40,8 +40,8 @@ The tool will read the JSON files from the folder where the OCI360 output is loc
 
 So you can either previously CREATE the folder and give the account READ/WRITE privileges OR give the account CREATE/DROP ANY DIRECTORY (folders will be dinamically created during execution).
 
-- CREATE FOLDER XXX AS '/.../';
-- GRANT READ, WRITE ON FOLDER XXX TO ACC;
+- CREATE FOLDER ZZZ AS '/.../';
+- GRANT READ, WRITE ON FOLDER ZZZ TO XXX;
 
 OR
 
@@ -52,7 +52,7 @@ OR
 
 Creating a schema to handle the OCI360 objects and execute the tool. In this example, the schema name will be OCI360ACC:
 
-```
+```sql
 [ORACLE]$ sqlplus sys/xxx@localhost:1521/xepdb1 as sysdba
 SQL> create user OCI360ACC identified by "xxx";
 User created.
