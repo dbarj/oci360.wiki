@@ -1,5 +1,3 @@
-Installing Oracle Database 18c XE for OCI360
-
 OCI360 works over Oracle Database 18c XE. This section will show how to install and deploy an 18c XE for OCI360.
 
 ## Preparing the DB server ##
@@ -43,7 +41,9 @@ Dependencies Resolved
 
 ```bash
 [ROOT]$ /etc/init.d/oracle-xe-18c configure
-Specify a password to be used for database accounts. Oracle recommends that the password entered should be at least 8 characters in length, contain at least 1 uppercase character, 1 lower case character and 1 digit [0-9]. Note that the same password will be used for SYS, SYSTEM and PDBADMIN accounts: <<< sys password
+Specify a password to be used for database accounts.
+Oracle recommends that the password entered should be at least 8 characters in length, contain at least 1 uppercase character, 1 lower case character and 1 digit [0-9].
+Note that the same password will be used for SYS, SYSTEM and PDBADMIN accounts: <<< sys password
 Confirm the password: <<< sys password
 Configuring Oracle Listener.
 Listener configuration succeeded.
