@@ -38,7 +38,11 @@ SQL> grant READ,WRITE on directory OCI360DIR_RJTEN to RJTEN;
 SQL> exit
 ```
 
+__PS: For more information about the necessary grants, check the [Required Privileges](Required-Privileges) page.__
+
 ### GENERATE JSON EXPORT ###
+
+Call the JSON exporter tool to export all your tenancy info into a zip file.
 
 ```
 [oracle@orasrv2 ~]$ cd /home/oracle/oci360_out/rjten
@@ -64,7 +68,11 @@ total 252
 -rw-r--r--. 1 oracle oinstall 84418 Dec 31 14:45 oci_json_export_20191231130255_us-ashburn-1.zip
 ```
 
+__PS: oci_json_export tool is hosted at https://github.com/dbarj/oci-scripts. The step-by-step instructions of how to run it is available at https://www.dbarj.com.br/en/2018/10/howto-backup-oracle-cloud-infrastructure-metadata/.__
+
 ### MERGE THE OUTPUT FILE IF MULTIPLE REGIONS ###
+
+This step is only valid if you are subscribed to multiple regions and the command above generated multiple zip files (one per region). The merger shell-script will concatenate all of them into a single zip. 
 
 ```
 [oracle@orasrv2 rjten]$ /home/oracle/oci360/sh/oci_json_merger.sh "oci_json_export_20191231130255_*.zip" oci_json_export_20191231130255.zip
@@ -81,6 +89,8 @@ total 124
 ```
 
 ### RUN OCI360 ###
+
+Finally call OCI360:
 
 ```
 [oracle@orasrv2 rjten]$ cd /home/oracle/oci360/
@@ -105,6 +115,8 @@ Disconnected from Oracle Database 18c Express Edition Release 18.0.0.0.0 - Produ
 Version 18.4.0.0.0
 [oracle@orasrv2 oci360_old]$
 ```
+
+__PS: For more information about define parameters that can change the script behaviour, check the [Control Variables](Control-Variables) page.__
 
 ### DOWNLOAD, UNZIP AND OPEN THE OCI360 OUTPUT FILE ###
 
