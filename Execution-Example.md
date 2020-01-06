@@ -1,6 +1,11 @@
 ### DOWNLOAD LATEST VERSION OF OCI360 ###
 
-
+Donwload and unzip the oci360 master repo into your computer:
+```
+$ unzip oci360_master.zip
+$ cd oci360_master
+$ sqlplus / as sysdba
+```
 
 ### CREATE TOOL OUTPUT FOLDER AND DATABASE USER ###
 
@@ -101,6 +106,6 @@ Version 18.4.0.0.0
 [oracle@orasrv2 oci360_old]$
 ```
 
-### UNZIP AND OPEN THE OCI360 OUTPUT FILE ###
+### DOWNLOAD, UNZIP AND OPEN THE OCI360 OUTPUT FILE ###
 
-/home/oracle/oci360_out/rjten/oci360_20200104_2042.zip
+Get the zip file generated above into your computer and open it!
