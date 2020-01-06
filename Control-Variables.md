@@ -39,12 +39,12 @@ _PS: FULL option is not yet implemented. You need to run the oci_json_exporter.s
 
 Valid values are: "ON" (default) or "OFF".
 
-- ON - Will drop all OCI360 created tables at the end.
+- ON  - Will drop all OCI360 created tables at the end.
 - OFF - Will keep all the OCI360 created tables at the end. Useful if you want to run the reporter later again with oci360_load_mode = OFF or build your own SQLs to query the metadata model.
 
 ##### oci360_skip_billing ###
 
-Valid values are: "Y" (default) or "N".
+Valid values are: "Y" or "N" (default).
 
 - Y - Will remove all the billing info from the report.
 - N - Will keep all the billing info on the report.
@@ -54,8 +54,8 @@ Valid values are: "Y" (default) or "N".
 Provide the "/PATH/" for generating the OCI360 outputs. This parameter is optional.
 
 Notes:
-- If not specified, the output will be placed on the same folder as the OCI360 tool.
-- The JSONs ZIP file must be placed on this folder.
+- If not specified, the output will be placed on the same folder where the oci360.sql tool is located.
+- The JSONs ZIP file (extracted using oci_json_export.sh) must be placed on this folder.
 - If you choose to not give "CREATE ANY DIRECTORY" to the oci360 run user, you must prior create a database directory pointing to this path as DBA and give READ/WRITE to the run user.
 
 ##### oci360_pre_obj_schema ###
@@ -63,7 +63,7 @@ Notes:
 Provide the "DATABASE USER" for generating the OCI360 tables. This parameter is optional.
 
 Notes:
-- If not specified, the output will be placed on the same user who is running oci360 sql code.
+- If not specified, the output will be placed on the same user who is running __oci360.sql__ code.
 - Useful if you run the OCI360 as SYS or DBA user and wants to place the generated tables into another database account.
 - Note that if you run the code as SYS and don't specify this parameter, it will default to SYSTEM.
 
@@ -71,6 +71,6 @@ Notes:
 
 Valid values are: "OFF" (default) or "ON".
 
-- ON - Will spool everything that is happening and your output htmls will be a mess. Only useful if you want to DEBUG your code in case it get stuck somewhere.
+- ON  - Will spool everything that is happening and your output htmls will be a mess. Only useful if you want to DEBUG your code in case it get stuck somewhere.
 - OFF - Default behaviour.
 

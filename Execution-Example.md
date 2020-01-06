@@ -1,0 +1,106 @@
+### DOWNLOAD LATEST VERSION OF OCI360 ###
+
+
+
+### CREATE TOOL OUTPUT FOLDER AND DATABASE USER ###
+
+```
+[oracle@orasrv2 ~]$ mkdir /home/oracle/oci360_out/rjten
+[oracle@orasrv2 ~]$ sqlplus sys/oracle@localhost:1521/xepdb1 as sysdba
+
+Connected to:
+Oracle Database 18c Express Edition Release 18.0.0.0.0 - Production
+Version 18.4.0.0.0
+
+SQL> create user RJTEN identified by "oracle";
+SQL> alter user RJTEN default tablespace USERS quota unlimited on USERS;
+SQL> grant CREATE SESSION, ALTER SESSION, CREATE SEQUENCE, CREATE TABLE, CREATE VIEW to RJTEN;
+SQL> grant SELECT on SYS.GV_$INSTANCE to RJTEN;
+SQL> grant SELECT on SYS.GV_$OSSTAT to RJTEN;
+SQL> grant SELECT on SYS.GV_$SYSTEM_PARAMETER2 to RJTEN;
+SQL> grant SELECT on SYS.V_$DATABASE to RJTEN;
+SQL> grant SELECT on SYS.V_$INSTANCE to RJTEN;
+SQL> grant SELECT on SYS.V_$PARAMETER to RJTEN;
+SQL> grant SELECT on SYS.V_$PARAMETER2 to RJTEN;
+SQL> grant SELECT on SYS.V_$PROCESS to RJTEN;
+SQL> grant SELECT on SYS.V_$SESSION to RJTEN;
+SQL> grant SELECT on SYS.V_$SYSTEM_PARAMETER2 to RJTEN;
+SQL> grant EXECUTE on SYS.DBMS_LOCK to RJTEN;
+SQL> grant EXECUTE on SYS.UTL_FILE to RJTEN;
+SQL> create directory OCI360DIR_RJTEN as '/home/oracle/oci360_out/rjten/';
+SQL> grant READ,WRITE on directory OCI360DIR_RJTEN to RJTEN;
+
+SQL> exit
+```
+
+### GENERATE JSON EXPORT ###
+
+```
+[oracle@orasrv2 ~]$ cd /home/oracle/oci360_out/rjten
+[oracle@orasrv2 rjten]$ /home/oracle/oci360/sh/oci_json_export.sh ALL_REGIONS
+Starting region sa-saopaulo-1.
+Starting region us-ashburn-1.
+Processing "oci_bv_boot-volume-backup.json" in sa-saopaulo-1.
+Starting region ap-sydney-1.
+Processing "oci_bv_boot-volume-backup.json" in us-ashburn-1.
+Processing "oci_bv_boot-volume-backup.json" in ap-sydney-1.
+Processing "oci_bv_boot-volume-kms-key.json" in us-ashburn-1.
+Processing "oci_bv_boot-volume-kms-key.json" in sa-saopaulo-1.
+Processing "oci_bv_boot-volume-kms-key.json" in ap-sydney-1.
+Processing "oci_bv_boot-volume.json" in sa-saopaulo-1.
+Processing "oci_bv_backup.json" in sa-saopaulo-1.
+Processing "oci_bv_boot-volume.json" in ap-sydney-1.
+Processing "oci_bv_backup.json" in ap-sydney-1.
+...
+[oracle@orasrv2 rjten]$ ls -l
+total 252
+-rw-r--r--. 1 oracle oinstall 67200 Dec 31 14:35 oci_json_export_20191231130255_ap-sydney-1.zip
+-rw-r--r--. 1 oracle oinstall 87269 Dec 31 14:39 oci_json_export_20191231130255_sa-saopaulo-1.zip
+-rw-r--r--. 1 oracle oinstall 84418 Dec 31 14:45 oci_json_export_20191231130255_us-ashburn-1.zip
+```
+
+### MERGE THE OUTPUT FILE IF MULTIPLE REGIONS ###
+
+```
+[oracle@orasrv2 rjten]$ /home/oracle/oci360/sh/oci_json_merger.sh "oci_json_export_20191231130255_*.zip" oci_json_export_20191231130255.zip
+[oracle@orasrv2 rjten]$ ls -l
+total 364
+-rw-r--r--. 1 oracle oinstall 123250 Dec 31 14:54 oci_json_export_20191231130255.zip
+-rw-r--r--. 1 oracle oinstall  67200 Dec 31 14:35 oci_json_export_20191231130255_ap-sydney-1.zip
+-rw-r--r--. 1 oracle oinstall  87269 Dec 31 14:39 oci_json_export_20191231130255_sa-saopaulo-1.zip
+-rw-r--r--. 1 oracle oinstall  84418 Dec 31 14:45 oci_json_export_20191231130255_us-ashburn-1.zip
+[oracle@orasrv2 rjten]$ rm -f oci_json_export_20191231130255_*.zip
+[oracle@orasrv2 rjten]$ ls -l
+total 124
+-rw-r--r--. 1 oracle oinstall 123250 Dec 31 14:54 oci_json_export_20191231130255.zip
+```
+
+### RUN OCI360 ###
+
+```
+[oracle@orasrv2 rjten]$ cd /home/oracle/oci360/
+[oracle@orasrv2 oci360]$ sqlplus rjten/oracle@localhost:1521/xepdb1
+
+Connected to:
+Oracle Database 18c Express Edition Release 18.0.0.0.0 - Production
+Version 18.4.0.0.0
+
+SQL> DEF moat369_pre_sw_output_fdr = '/home/oracle/oci360_out/rjten'
+SQL> @oci360.sql
+Wrote file original_settings
+
+
+Getting JSON Files
+Please wait ...
+
+...
+...
+"End oci360. Output: /home/oracle/oci360_out/rjten/oci360_20200104_2042.zip"
+Disconnected from Oracle Database 18c Express Edition Release 18.0.0.0.0 - Production
+Version 18.4.0.0.0
+[oracle@orasrv2 oci360_old]$
+```
+
+### UNZIP AND OPEN THE OCI360 OUTPUT FILE ###
+
+/home/oracle/oci360_out/rjten/oci360_20200104_2042.zip
