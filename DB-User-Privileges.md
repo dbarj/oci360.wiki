@@ -1,6 +1,6 @@
-To run OCI360 tool and handle all the metadata, you need to have a database user with the following required privileges:
+To run OCI360 tool and handle all the generated metadata, you need to have a database user with the following required privileges:
 
-### System Privileges ###
+### System Privileges
 
 The following system privileges are required:
 
@@ -10,12 +10,12 @@ The following system privileges are required:
 - CREATE TABLE
 - CREATE VIEW
 
-### Tablespace Quota ######
+### Tablespace Quota
 
 You need to give to the user quota on his default tablespace:
 - ALTER USER XXX DEFAULT TABLESPACE YYY QUOTA UNLIMITED ON YYY;
 
-### Object Privileges ###
+### Object Privileges
 
 The following object privileges are required:
 
@@ -34,11 +34,11 @@ The following object privileges are required:
 
 _PS: SYS.UTL_FILE is required to read/write the JSON files from directories and load within DB tables._
 
-### Optional Privileges ###
+### Optional Privileges
 
 The tool will read the JSON files from the directory where the OCI360 output is located.
 
-So you can either previously CREATE the directory and give the account READ/WRITE privileges OR give the account CREATE/DROP ANY DIRECTORY (folders will be dinamically created during execution).
+So you can either previously CREATE the directory and give the account READ/WRITE privileges OR give the account CREATE/DROP ANY DIRECTORY (folders will be dynamically created during execution).
 
 - CREATE DIRECTORY ZZZ AS '/.../';
 - GRANT READ, WRITE ON DIRECTORY ZZZ TO XXX;
@@ -48,7 +48,7 @@ OR
 - CREATE ANY DIRECTORY
 - DROP ANY DIRECTORY
 
-### Example ###
+### Example
 
 Creating a schema to handle the OCI360 objects and execute the tool. In this example, the schema name will be OCI360ACC:
 

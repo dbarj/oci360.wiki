@@ -37,7 +37,7 @@ SQL> grant READ,WRITE on directory OCI360DIR_RJTEN to RJTEN;
 SQL> exit
 ```
 
-__PS: For more information about the necessary grants, check the [Required Privileges](Required-Privileges) page.__
+__PS: For more information about the necessary database and grants, check the [DB User Privileges](DB-User-Privileges) and the [Database Requirements](Database-Requirements) pages.__
 
 ### 3 - GENERATE JSON EXPORT
 

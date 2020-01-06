@@ -61,7 +61,7 @@ Feel free to share any improvements thorugh git request or using the *Issues* ta
 Topics:
 - [Execution Steps](Execution-Steps)
 - [Database Requirements](Database-Requirements)
-- [Required Privileges](Required-Privileges)
+- [DB User Privileges](DB-User-Privileges)
 - [Oracle Database 18c XE](Oracle-Database-18c-XE)
 - [Control Variables](Control-Variables)
 - [FAQ](FAQ)
