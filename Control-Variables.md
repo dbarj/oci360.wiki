@@ -1,4 +1,4 @@
-##### moat369_sections ###
+## moat369_sections ##
 
 Provide the sections for generating the OCI360 outputs. This parameter is optional.
 
@@ -11,7 +11,7 @@ Notes:
   eg: @oci360.sql 1c
 - If both the first argument is passed and also the variable is defined, only the argument will be considered.
 
-##### oci360_load_mode ###
+## oci360_load_mode ##
 
 Valid values are: "PRE_LOAD" (default), "ON_DEMAND" or "OFF".
 
@@ -26,7 +26,7 @@ Notes:
   eg: @oci360.sql '1a' 'OFF'
 - If both the second argument is passed and also the variable is defined, only the argument will be considered.
 
-##### oci360_exec_mode ###
+## oci360_exec_mode ##
 
 Valid values are: "REPORT_ONLY" (default) or "FULL".
 
@@ -35,21 +35,21 @@ Valid values are: "REPORT_ONLY" (default) or "FULL".
 
 _PS: FULL option is not yet implemented. You need to run the oci_json_exporter.sh and put the ZIP on OCI360 folder manually before calling OCI360._
 
-##### oci360_clean_on_exit ###
+## oci360_clean_on_exit ##
 
 Valid values are: "ON" (default) or "OFF".
 
 - ON  - Will drop all OCI360 created tables at the end.
 - OFF - Will keep all the OCI360 created tables at the end. Useful if you want to run the reporter later again with oci360_load_mode = OFF or build your own SQLs to query the metadata model.
 
-##### oci360_skip_billing ###
+## oci360_skip_billing ##
 
 Valid values are: "Y" or "N" (default).
 
 - Y - Will remove all the billing info from the report.
 - N - Will keep all the billing info on the report.
 
-##### moat369_pre_sw_output_fdr ###
+## moat369_pre_sw_output_fdr ##
 
 Provide the "/PATH/" for generating the OCI360 outputs. This parameter is optional.
 
@@ -58,7 +58,7 @@ Notes:
 - The JSONs ZIP file (extracted using oci_json_export.sh) must be placed on this folder.
 - If you choose to not give "CREATE ANY DIRECTORY" to the oci360 run user, you must prior create a database directory pointing to this path as DBA and give READ/WRITE to the run user.
 
-##### oci360_pre_obj_schema ###
+## oci360_pre_obj_schema ##
 
 Provide the "DATABASE USER" for generating the OCI360 tables. This parameter is optional.
 
@@ -67,7 +67,7 @@ Notes:
 - Useful if you run the OCI360 as SYS or DBA user and wants to place the generated tables into another database account.
 - Note that if you run the code as SYS and don't specify this parameter, it will default to SYSTEM.
 
-##### DEBUG ###
+## DEBUG ##
 
 Valid values are: "OFF" (default) or "ON".
 
