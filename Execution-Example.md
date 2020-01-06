@@ -119,4 +119,5 @@ __PS: For more information about define parameters that can change the script be
 
 ### DOWNLOAD, UNZIP AND OPEN THE OCI360 OUTPUT FILE ###
 
-Get the zip file generated above into your computer and open it!
+- Download and Unzip output oci360_YYYYMMDD_HH24MI.zip into a directory on your PC
+- Review main html file 00001_oci360_index.html
