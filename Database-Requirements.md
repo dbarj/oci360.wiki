@@ -8,7 +8,7 @@ You can run OCI360 on any Oracle Database that meets the following requisites:
 
 If you don't have a database already available, you can follow the steps to create a local [Oracle Database 18c XE](Oracle-Database-18c-XE) just for this tool.
 
-Don't forget to enable the Extended String* for the database. This is required by OCI360.
+Don't forget to enable the *Extended String* for the database. This is required by OCI360.
 More details at https://docs.oracle.com/database/121/REFRN/GUID-D424D23B-0933-425F-BC69-9C0E6724693C.htm#REFRN10321.
 
 ```

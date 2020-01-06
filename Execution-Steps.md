@@ -1,8 +1,9 @@
 ### 1 - DOWNLOAD LATEST VERSION OF OCI360
 
-Donwload and unzip the oci360 master repo into your computer:
+Download and unzip the oci360 master repo into your computer:
 ```
-$ unzip oci360_master.zip
+$ wget -O oci360.zip https://github.com/dbarj/oci360/archive/master.zip
+$ unzip oci360.zip
 $ mv oci360_master/ oci360/
 ```
 
@@ -41,6 +42,8 @@ __PS: For more information about the necessary database and grants, check the [D
 
 ### 3 - GENERATE JSON EXPORT
 
+_**The steps 1 and 2 just need to be executed once per tenancy. If you want to regenerate your OCI360 output, just consider the steps from here.**_
+
 Call the JSON exporter tool to export all your tenancy info into a zip file.
 
 ```
@@ -48,17 +51,14 @@ Call the JSON exporter tool to export all your tenancy info into a zip file.
 [oracle@orasrv rjten]$ /home/oracle/oci360/sh/oci_json_export.sh ALL_REGIONS
 Starting region sa-saopaulo-1.
 Starting region us-ashburn-1.
-Processing "oci_bv_boot-volume-backup.json" in sa-saopaulo-1.
 Starting region ap-sydney-1.
+Processing "oci_bv_boot-volume-backup.json" in sa-saopaulo-1.
 Processing "oci_bv_boot-volume-backup.json" in us-ashburn-1.
 Processing "oci_bv_boot-volume-backup.json" in ap-sydney-1.
 Processing "oci_bv_boot-volume-kms-key.json" in us-ashburn-1.
 Processing "oci_bv_boot-volume-kms-key.json" in sa-saopaulo-1.
 Processing "oci_bv_boot-volume-kms-key.json" in ap-sydney-1.
 Processing "oci_bv_boot-volume.json" in sa-saopaulo-1.
-Processing "oci_bv_backup.json" in sa-saopaulo-1.
-Processing "oci_bv_boot-volume.json" in ap-sydney-1.
-Processing "oci_bv_backup.json" in ap-sydney-1.
 ...
 [oracle@orasrv rjten]$ ls -l
 total 252
@@ -117,7 +117,7 @@ Version 18.4.0.0.0
 [oracle@orasrv oci360_old]$
 ```
 
-__PS: For more information about define parameters that can change the script behaviour, check the [Control Variables](Control-Variables) page.__
+__PS: For more information about _DEFINE_ parameters that can change the script behaviour, check the [Control Variables](Control-Variables) page.__
 
 ### 6 - DOWNLOAD, UNZIP AND OPEN THE OCI360 OUTPUT FILE
 
