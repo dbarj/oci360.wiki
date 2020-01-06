@@ -10,3 +10,7 @@ You can workaround this issue by manually uploading the json file:
 **PS: You can optionally temporarily disable CORS:**
 - In Firefox though "about:config" and change the __security.fileuri.strict_origin_policy__ from *true* to *false*.
 - In Chrome, starting the browser passing the --disable-web-security parameter.
+
+## My database tables are not getting populated even though the JSON ZIP is there.
+
+Check for any loading errors at **00009_oci360_0a_internal.log** file withing the output zip.

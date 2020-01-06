@@ -71,7 +71,9 @@ __PS: oci_json_export tool is hosted at https://github.com/dbarj/oci-scripts. Th
 
 ### 4 - MERGE THE OUTPUT FILE IF MULTIPLE REGIONS
 
-This step is only valid if you are subscribed to multiple regions and the command above generated multiple zip files (one per region). The merger shell-script will concatenate all of them into a single zip. 
+This step is only valid if you are subscribed to multiple regions and the command above generated multiple zip files (one per region).
+
+The merger shell-script will concatenate all of them into a single zip. In the example below, I'm concatenating 3 region zips in a single file:
 
 ```
 [oracle@orasrv rjten]$ /home/oracle/oci360/sh/oci_json_merger.sh "oci_json_export_20191231130255_*.zip" oci_json_export_20191231130255.zip

@@ -60,6 +60,7 @@ Feel free to share any improvements thorugh git request or using the *Issues* ta
 
 Topics:
 - [Execution Steps](Execution-Steps)
+- [Sample Sections](Sample-Sections)
 - [Database Requirements](Database-Requirements)
 - [DB User Privileges](DB-User-Privileges)
 - [Oracle Database 18c XE](Oracle-Database-18c-XE)
