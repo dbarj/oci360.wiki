@@ -1,4 +1,4 @@
-### DOWNLOAD LATEST VERSION OF OCI360 ###
+### 1 - DOWNLOAD LATEST VERSION OF OCI360 ###
 
 Donwload and unzip the oci360 master repo into your computer:
 ```
@@ -6,7 +6,7 @@ $ unzip oci360_master.zip
 $ mv oci360_master/ oci360/
 ```
 
-### CREATE TOOL OUTPUT FOLDER AND DATABASE USER ###
+### 2 - CREATE TOOL OUTPUT FOLDER AND DATABASE USER ###
 
 ```
 [oracle@orasrv ~]$ mkdir /home/oracle/oci360_out/rjten
@@ -39,7 +39,7 @@ SQL> exit
 
 __PS: For more information about the necessary grants, check the [Required Privileges](Required-Privileges) page.__
 
-### GENERATE JSON EXPORT ###
+### 3 - GENERATE JSON EXPORT ###
 
 Call the JSON exporter tool to export all your tenancy info into a zip file.
 
@@ -69,7 +69,7 @@ total 252
 
 __PS: oci_json_export tool is hosted at https://github.com/dbarj/oci-scripts. The step-by-step instructions of how to run it is available at https://www.dbarj.com.br/en/2018/10/howto-backup-oracle-cloud-infrastructure-metadata/.__
 
-### MERGE THE OUTPUT FILE IF MULTIPLE REGIONS ###
+### 4 - MERGE THE OUTPUT FILE IF MULTIPLE REGIONS ###
 
 This step is only valid if you are subscribed to multiple regions and the command above generated multiple zip files (one per region). The merger shell-script will concatenate all of them into a single zip. 
 
@@ -87,7 +87,7 @@ total 124
 -rw-r--r--. 1 oracle oinstall 123250 Dec 31 14:54 oci_json_export_20191231130255.zip
 ```
 
-### RUN OCI360 ###
+### 5 - RUN OCI360 ###
 
 Finally call OCI360:
 
@@ -117,7 +117,7 @@ Version 18.4.0.0.0
 
 __PS: For more information about define parameters that can change the script behaviour, check the [Control Variables](Control-Variables) page.__
 
-### DOWNLOAD, UNZIP AND OPEN THE OCI360 OUTPUT FILE ###
+### 6 - DOWNLOAD, UNZIP AND OPEN THE OCI360 OUTPUT FILE ###
 
 - Download and Unzip output oci360_YYYYMMDD_HH24MI.zip into a directory on your PC
 - Review main html file 00001_oci360_index.html

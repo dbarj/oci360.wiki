@@ -1,4 +1,4 @@
-To run OCI360 tool and handle all the metadata, the following privileges are necessary:
+To run OCI360 tool and handle all the metadata, you need to have a database user with the following required privileges:
 
 ### System Privileges ###
 
