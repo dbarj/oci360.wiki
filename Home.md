@@ -40,11 +40,19 @@ In this step, the tool:
 In this step, the tool:
 - Pulls data from the Oracle database to generate tables and charts that are then output in HTML format for consumption.
 
-### How to run OCI360?
+## How to run OCI360?
 
 Check the [Execution Steps](Execution-Steps) page.
 
-### How do I contribute?
+## Output results
+
+1. Unzip output **OCI360_YYYYMMDD_HH24MI.zip** into a directory on your PC.
+
+2. Review main html file **00001_oci360_index.html**.
+
+![Output](https://raw.githubusercontent.com/dbarj/repo_pics/master/oci360/OCI360_Index.png)
+
+## How do I contribute?
 
 Feel free to share any improvements thorugh git request or using the *Issues* tab.
 
