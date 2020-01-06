@@ -13,4 +13,5 @@ You can workaround this issue by manually uploading the json file:
 
 ## My database tables are not getting populated even though the JSON ZIP is there.
 
-Check for any loading errors at **00009_oci360_0a_internal.log** file withing the output zip.
+- Ensure oci360_load_mode is unset before calling **@oci360.sql**.
+- Check for any loading errors at **00009_oci360_0a_internal.log** file withing the output zip.
