@@ -4,7 +4,7 @@ Here I document everything there is to know for you to run OCI360 very easily!
 
 ## What is OCI360?
 
-*Oracle Cloud Infrastructure 360º View* is a free open-source framework and tool to generate fancy html output of your tenancy that allows for quick analysis of an existing cloud estate to better optimize the use of cloud resources.
+**Oracle Cloud Infrastructure 360º View** is a free open-source framework and tool to generate fancy html output of your tenancy that allows for quick analysis of an existing cloud estate to better optimize the use of cloud resources.
 
 The tool installs nothing on the tenancy, and all it needs is some read/inspect privileges on your tenancy (more information below). It takes around 30 minutes to execute.
 
