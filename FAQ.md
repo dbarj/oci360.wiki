@@ -1,4 +1,4 @@
-1 - When I open section 1a, I get an error "Failed to load ontology. WebVOWL runs in a local instance...". What do I do?
+## When I open section 1a, I get an error "Failed to load ontology. WebVOWL runs in a local instance...". ##
 
 If you open the OCI360 zip locally in your computer instead of through a web server, the CORS functionality of Chrome and Firefox will prevent it from automatically opening the onthology.
 You can workaround this issue by manually uploading the json file:
