@@ -3,15 +3,14 @@
 Donwload and unzip the oci360 master repo into your computer:
 ```
 $ unzip oci360_master.zip
-$ cd oci360_master
-$ sqlplus / as sysdba
+$ mv oci360_master/ oci360/
 ```
 
 ### CREATE TOOL OUTPUT FOLDER AND DATABASE USER ###
 
 ```
-[oracle@orasrv2 ~]$ mkdir /home/oracle/oci360_out/rjten
-[oracle@orasrv2 ~]$ sqlplus sys/oracle@localhost:1521/xepdb1 as sysdba
+[oracle@orasrv ~]$ mkdir /home/oracle/oci360_out/rjten
+[oracle@orasrv ~]$ sqlplus sys/oracle@localhost:1521/xepdb1 as sysdba
 
 Connected to:
 Oracle Database 18c Express Edition Release 18.0.0.0.0 - Production
@@ -45,8 +44,8 @@ __PS: For more information about the necessary grants, check the [Required Privi
 Call the JSON exporter tool to export all your tenancy info into a zip file.
 
 ```
-[oracle@orasrv2 ~]$ cd /home/oracle/oci360_out/rjten
-[oracle@orasrv2 rjten]$ /home/oracle/oci360/sh/oci_json_export.sh ALL_REGIONS
+[oracle@orasrv ~]$ cd /home/oracle/oci360_out/rjten
+[oracle@orasrv rjten]$ /home/oracle/oci360/sh/oci_json_export.sh ALL_REGIONS
 Starting region sa-saopaulo-1.
 Starting region us-ashburn-1.
 Processing "oci_bv_boot-volume-backup.json" in sa-saopaulo-1.
@@ -61,7 +60,7 @@ Processing "oci_bv_backup.json" in sa-saopaulo-1.
 Processing "oci_bv_boot-volume.json" in ap-sydney-1.
 Processing "oci_bv_backup.json" in ap-sydney-1.
 ...
-[oracle@orasrv2 rjten]$ ls -l
+[oracle@orasrv rjten]$ ls -l
 total 252
 -rw-r--r--. 1 oracle oinstall 67200 Dec 31 14:35 oci_json_export_20191231130255_ap-sydney-1.zip
 -rw-r--r--. 1 oracle oinstall 87269 Dec 31 14:39 oci_json_export_20191231130255_sa-saopaulo-1.zip
@@ -75,15 +74,15 @@ __PS: oci_json_export tool is hosted at https://github.com/dbarj/oci-scripts. Th
 This step is only valid if you are subscribed to multiple regions and the command above generated multiple zip files (one per region). The merger shell-script will concatenate all of them into a single zip. 
 
 ```
-[oracle@orasrv2 rjten]$ /home/oracle/oci360/sh/oci_json_merger.sh "oci_json_export_20191231130255_*.zip" oci_json_export_20191231130255.zip
-[oracle@orasrv2 rjten]$ ls -l
+[oracle@orasrv rjten]$ /home/oracle/oci360/sh/oci_json_merger.sh "oci_json_export_20191231130255_*.zip" oci_json_export_20191231130255.zip
+[oracle@orasrv rjten]$ ls -l
 total 364
 -rw-r--r--. 1 oracle oinstall 123250 Dec 31 14:54 oci_json_export_20191231130255.zip
 -rw-r--r--. 1 oracle oinstall  67200 Dec 31 14:35 oci_json_export_20191231130255_ap-sydney-1.zip
 -rw-r--r--. 1 oracle oinstall  87269 Dec 31 14:39 oci_json_export_20191231130255_sa-saopaulo-1.zip
 -rw-r--r--. 1 oracle oinstall  84418 Dec 31 14:45 oci_json_export_20191231130255_us-ashburn-1.zip
-[oracle@orasrv2 rjten]$ rm -f oci_json_export_20191231130255_*.zip
-[oracle@orasrv2 rjten]$ ls -l
+[oracle@orasrv rjten]$ rm -f oci_json_export_20191231130255_*.zip
+[oracle@orasrv rjten]$ ls -l
 total 124
 -rw-r--r--. 1 oracle oinstall 123250 Dec 31 14:54 oci_json_export_20191231130255.zip
 ```
@@ -93,8 +92,8 @@ total 124
 Finally call OCI360:
 
 ```
-[oracle@orasrv2 rjten]$ cd /home/oracle/oci360/
-[oracle@orasrv2 oci360]$ sqlplus rjten/oracle@localhost:1521/xepdb1
+[oracle@orasrv rjten]$ cd /home/oracle/oci360/
+[oracle@orasrv oci360]$ sqlplus rjten/oracle@localhost:1521/xepdb1
 
 Connected to:
 Oracle Database 18c Express Edition Release 18.0.0.0.0 - Production
@@ -113,7 +112,7 @@ Please wait ...
 "End oci360. Output: /home/oracle/oci360_out/rjten/oci360_20200104_2042.zip"
 Disconnected from Oracle Database 18c Express Edition Release 18.0.0.0.0 - Production
 Version 18.4.0.0.0
-[oracle@orasrv2 oci360_old]$
+[oracle@orasrv oci360_old]$
 ```
 
 __PS: For more information about define parameters that can change the script behaviour, check the [Control Variables](Control-Variables) page.__
