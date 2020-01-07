@@ -2,9 +2,10 @@
 
 You can run OCI360 on any Oracle Database that meets the following requisites:
 
-- Must be 12.2 or newer release (as DBMS_JSON is only available from this release).
-- COMPATIBLE parameter must be set to at least '12.2' (for Long Identifiers).
-- MAX_STRING_SIZE parameter must be set to EXTENDED (for DBMS_JSON.CREATE_VIEW procedure).
+- Must be 12.2 or newer release (as **DBMS_JSON** is only available from this release).
+- COMPATIBLE parameter must be set to at least '12.2' (for **Long Identifiers**).
+- MAX_STRING_SIZE parameter must be set to EXTENDED (for **DBMS_JSON.CREATE_VIEW** procedure).
+- The database must run on same server where the oci360 tool will be executed (**UTL_FILE** and **DIRECTORY**). - TO BE IMPROVED
 
 If you don't have a database already available, you can follow the steps to create a local [Oracle Database 18c XE](Oracle-Database-18c-XE) just for this tool.
 
