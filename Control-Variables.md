@@ -11,6 +11,12 @@ Notes:
   eg: @oci360.sql 1c
 - If both the first argument is passed and also the variable is defined, only the argument will be considered.
 
+Example:
+```
+SQL> DEF moat369_sections = '1-2'
+SQL> @oci360.sql
+```
+
 ### oci360_load_mode
 
 Valid values are: "PRE_LOAD" (default), "ON_DEMAND" or "OFF".
@@ -25,6 +31,12 @@ Notes:
 - The second argument of oci360.sql call can also be used to define the "load mode", accepting the same values:
   eg: @oci360.sql '1a' 'OFF'
 - If both the second argument is passed and also the variable is defined, only the argument will be considered.
+
+Example:
+```
+SQL> DEF oci360_load_mode = 'OFF'
+SQL> @oci360.sql
+```
 
 ### oci360_exec_mode
 
@@ -42,12 +54,26 @@ Valid values are: "ON" (default) or "OFF".
 - ON  - Will drop all OCI360 created tables at the end.
 - OFF - Will keep all the OCI360 created tables at the end. Useful if you want to run the reporter later again with oci360_load_mode = OFF or build your own SQLs to query the metadata model.
 
+_PS: If you run the code with oci360_load_mode = 'OFF', oci360_clean_on_exit will default to 'OFF'.
+
+Example:
+```
+SQL> DEF oci360_clean_on_exit = 'OFF'
+SQL> @oci360.sql
+```
+
 ### oci360_skip_billing
 
 Valid values are: "Y" or "N" (default).
 
 - Y - Will remove all the billing info from the report.
 - N - Will keep all the billing info on the report.
+
+Example:
+```
+SQL> DEF oci360_skip_billing = 'Y'
+SQL> @oci360.sql
+```
 
 ### moat369_pre_sw_output_fdr
 
@@ -58,6 +84,12 @@ Notes:
 - The JSONs ZIP file (extracted using oci_json_export.sh) must be placed on this folder.
 - If you choose to not give "CREATE ANY DIRECTORY" to the oci360 run user, you must prior create a database directory pointing to this path as DBA and give READ/WRITE to the run user.
 
+Example:
+```
+SQL> DEF moat369_pre_sw_output_fdr = '/home/oracle/oci360_output/myten'
+SQL> @oci360.sql
+```
+
 ### oci360_pre_obj_schema
 
 Provide the "DATABASE USER" for generating the OCI360 tables. This parameter is optional.
@@ -67,6 +99,12 @@ Notes:
 - Useful if you run the OCI360 as SYS or DBA user and wants to place the generated tables into another database account.
 - Note that if you run the code as SYS and don't specify this parameter, it will default to SYSTEM.
 
+Example:
+```
+SQL> DEF oci360_pre_obj_schema = 'OCI360_ACC'
+SQL> @oci360.sql
+```
+
 ### DEBUG
 
 Valid values are: "OFF" (default) or "ON".
@@ -74,3 +112,8 @@ Valid values are: "OFF" (default) or "ON".
 - ON  - Will spool everything that is happening and your output htmls will be a mess. Only useful if you want to DEBUG your code in case it get stuck somewhere.
 - OFF - Default behaviour.
 
+Example:
+```
+SQL> DEF DEBUG = 'ON'
+SQL> @oci360.sql
+```
