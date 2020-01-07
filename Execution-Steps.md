@@ -3,6 +3,8 @@
 Download and unzip the oci360 master repo into your computer:
 ```
 $ wget -O oci360.zip https://github.com/dbarj/oci360/archive/master.zip
+$ sha1sum oci360.zip
+e61958e173e5abc62b9b7a64407b39955cb5ccda  oci360.zip
 $ unzip oci360.zip
 $ mv oci360_master/ oci360/
 ```

@@ -12,6 +12,8 @@ Output ZIP file can be large (several MBs), so you may want to execute OCI360 fr
 
 OCI360 uses [moat369](https://github.com/dbarj/moat369) API to generate html and graphs output. If you are familiar to edb360 and sqld360, you will notice they all have the same Look'n Feel.
 
+**For a sample full report from my tenancy, check https://oci360.dbarj.com.br/.**
+
 ## How does it work?
 
 OCI360 will load and convert all the JSON information of your OCI tenancy into Oracle Database tables and views, creating a full metadata structured model.
