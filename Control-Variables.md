@@ -25,7 +25,7 @@ Valid values are: "PRE_LOAD" (default), "ON_DEMAND" or "OFF".
 - ON_DEMAND - Will load the JSONs file within the ZIP before on running each oci360 section.
 - OFF - Will not load the tables from the ZIP. Useful if your tables are already pre-loaded and if oci360_clean_on_exit is OFF.
 
-_PS: If you run the code passing a section argument (eg: @oci360 1a), "ON_DEMAND" option will be the default (if unspecified) to avoid loading unnecessary tables.
+_PS: If you run the code passing a section argument (eg: @oci360 1a), "ON_DEMAND" option will be the default (if unspecified) to avoid loading unnecessary tables._
 
 Notes:
 - The second argument of oci360.sql call can also be used to define the "load mode", accepting the same values:
