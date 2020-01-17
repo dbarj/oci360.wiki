@@ -54,7 +54,7 @@ Valid values are: "ON" (default) or "OFF".
 - ON  - Will drop all OCI360 created tables at the end.
 - OFF - Will keep all the OCI360 created tables at the end. Useful if you want to run the reporter later again with oci360_load_mode = OFF or build your own SQLs to query the metadata model.
 
-_PS: If you run the code with oci360_load_mode = 'OFF', oci360_clean_on_exit will default to 'OFF'.
+_PS: If you run the code with oci360_load_mode = 'OFF', oci360_clean_on_exit will default to 'OFF'._
 
 Example:
 ```

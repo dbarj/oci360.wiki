@@ -2,11 +2,11 @@
 
 Download and unzip the oci360 master repo into your computer:
 ```
-$ wget -O oci360.zip https://github.com/dbarj/oci360/archive/master.zip
-$ sha1sum oci360.zip
+[oracle@orasrv ~]$ wget -O oci360.zip https://github.com/dbarj/oci360/archive/master.zip
+[oracle@orasrv ~]$ sha1sum oci360.zip
 e61958e173e5abc62b9b7a64407b39955cb5ccda  oci360.zip
-$ unzip oci360.zip
-$ mv oci360_master/ oci360/
+[oracle@orasrv ~]$ unzip oci360.zip
+[oracle@orasrv ~]$ mv oci360_master/ oci360/
 ```
 
 ### 2 - CREATE TOOL OUTPUT FOLDER AND DATABASE USER
@@ -106,7 +106,6 @@ Version 18.4.0.0.0
 SQL> DEF moat369_pre_sw_output_fdr = '/home/oracle/oci360_out/rjten'
 SQL> @oci360.sql
 Wrote file original_settings
-
 
 Getting JSON Files
 Please wait ...
