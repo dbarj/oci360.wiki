@@ -118,7 +118,7 @@ Version 18.4.0.0.0
 [oracle@orasrv oci360_old]$
 ```
 
-__PS: For more information about _DEFINE_ parameters that can change the script behaviour, check the [Control Variables](Control-Variables) page.__
+__PS: For more information about __DEFINE__ variables that can change the script behaviour, check the [Control Variables](Control-Variables) page.__
 
 ### 6 - DOWNLOAD, UNZIP AND OPEN THE OCI360 OUTPUT FILE
 
