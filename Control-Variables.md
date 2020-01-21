@@ -11,10 +11,14 @@ Notes:
   eg: @oci360.sql 1c
 - If both the first argument is passed and also the variable is defined, only the argument will be considered.
 
-Example:
+Example 1:
 ```
 SQL> DEF moat369_sections = '1-2'
 SQL> @oci360.sql
+```
+Example 2:
+```
+SQL> @oci360.sql 1-2
 ```
 
 ### oci360_load_mode
@@ -32,10 +36,14 @@ Notes:
   eg: @oci360.sql '1a' 'OFF'
 - If both the second argument is passed and also the variable is defined, only the argument will be considered.
 
-Example:
+Example 1:
 ```
 SQL> DEF oci360_load_mode = 'OFF'
 SQL> @oci360.sql
+```
+Example 2:
+```
+SQL> @oci360.sql '' OFF
 ```
 
 ### oci360_exec_mode
