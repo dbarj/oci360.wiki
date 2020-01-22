@@ -4,7 +4,7 @@ Download and unzip the oci360 master repo into your computer:
 ```
 [oracle@orasrv ~]$ wget -O oci360.zip https://github.com/dbarj/oci360/archive/master.zip
 [oracle@orasrv ~]$ sha1sum oci360.zip
-e61958e173e5abc62b9b7a64407b39955cb5ccda  oci360.zip
+f86667bf85f1437888620bcdfb2a8508a0fde51d  oci360.zip
 [oracle@orasrv ~]$ unzip oci360.zip
 [oracle@orasrv ~]$ mv oci360_master/ oci360/
 ```
