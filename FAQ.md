@@ -1,7 +1,7 @@
 ## I see many sections with (-1) result lines. What does it mean?
 
 **(-1)** result means that the SQL that is executed to extract the data from the OCI360 model failed by some reason, and most of the times is because the underlying accessed table does not exists.
-Usually when the table is not created is because the json file is not inside the zip. And most of the times, when the json is not generated is because you don't have any data at all for that particular type.
+Usually when the table is not created is because the json file is not inside the zip. And most of the times, when the json is not generated is because you don't have any data at all (or access permissions) for that particular type.
 
 - Check if you have the json file for that table inside your extraction ZIP. The relation TABLE <> JSON can be checked via **[oci_table_json.csv](https://github.com/dbarj/oci360/blob/master/sh/oci_table_json.csv)**.
 - Check for any loading errors at **00009_oci360_0a_internal.log** file (section 8b) within the output zip.
