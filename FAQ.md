@@ -11,6 +11,11 @@ Usually when the table is not created is because the json file is not inside the
 - Ensure oci360_load_mode is unset before calling **@oci360.sql**.
 - Check for any loading errors at **00009_oci360_0a_internal.log** file (section 8b) within the output zip.
 
+## The oci_json_export.sh is taking hours to export the OS-Objects (oci_os_object.json).
+
+Unfortunately when you have hundreds of thousands of Objects in the OS, the oci-cli will take time on this section.
+- You can skip this section running "export OCI_JSON_INCLUDE='OS-Objects'" before calling the oci_json_export.sh.
+
 ## When I open section *1a*, I get an error "Failed to load ontology. WebVOWL runs in a local instance...".
 
 If you open the OCI360 zip locally in your computer instead of through a web server, the CORS functionality of Chrome and Firefox will prevent it from automatically opening the ontology.

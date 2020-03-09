@@ -51,18 +51,17 @@ SQL> @oci360.sql '' OFF
 Valid values are: "REPORT_ONLY" (default) or "FULL".
 
 - REPORT_ONLY - Will run the Converter and Reporter phases on OCI360.
+- LOAD_ONLY - Will run the Converter phase only on OCI360. Useful if you just want to load the OCI360 internal tables.
 - FULL - Will run also call the **oci_json_export.sh** before running OCI360 converter and reporter phase.
 
 _PS: FULL option is not yet implemented. You need to run the oci_json_exporter.sh and put the ZIP on OCI360 folder manually before calling OCI360._
 
 ### oci360_clean_on_exit
 
-Valid values are: "ON" (default) or "OFF".
+Valid values are: "ON" or "OFF" (default).
 
-- ON  - Will drop all OCI360 created tables at the end.
+- ON  - Will drop all OCI360 created tables at the end. Useful if you don't want to keep your tenancy data exposed on the database after OCI360 execution.
 - OFF - Will keep all the OCI360 created tables at the end. Useful if you want to run the reporter later again with oci360_load_mode = OFF or build your own SQLs to query the metadata model.
-
-_PS: If you run the code with oci360_load_mode = 'OFF', oci360_clean_on_exit will default to 'OFF'._
 
 Example:
 ```
