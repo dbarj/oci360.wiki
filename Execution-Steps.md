@@ -6,7 +6,7 @@ Download and unzip the oci360 master repo into your computer:
 [oracle@orasrv ~]$ sha1sum oci360.zip
 eaced7a92f88bfcff4176e6651cb6e556cbe4794  oci360.zip
 [oracle@orasrv ~]$ unzip oci360.zip
-[oracle@orasrv ~]$ mv oci360_master/ oci360/
+[oracle@orasrv ~]$ mv oci360-master/ oci360/
 ```
 
 ### 2 - CREATE TOOL OUTPUT FOLDER AND DATABASE USER

@@ -48,7 +48,7 @@ SQL> @oci360.sql '' OFF
 
 ### oci360_exec_mode
 
-Valid values are: "REPORT_ONLY" (default) or "FULL".
+Valid values are: "REPORT_ONLY" (default), "LOAD_ONLY" or "FULL".
 
 - REPORT_ONLY - Will run the Converter and Reporter phases on OCI360.
 - LOAD_ONLY - Will run the Converter phase only on OCI360. Useful if you just want to load the OCI360 internal tables.
