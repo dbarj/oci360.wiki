@@ -112,6 +112,23 @@ SQL> DEF oci360_pre_obj_schema = 'OCI360_ACC'
 SQL> @oci360.sql
 ```
 
+### oci360_adb_cred and oci360_adb_uri
+
+(Valid for Autonomous Database only)
+
+Provide the database credential object and the full bucket URI. Those values will be used by DBMS_CLOUD package to load the bucket CSV and JSON files within the ADB.
+
+Notes:
+- When oci360_adb_cred is defined, oci360_adb_uri must also be defined.
+- When the variables are defined, the tool will run for Autonomous Database mode, instead of local Database.
+
+Example:
+```
+SQL> DEF oci360_adb_cred = 'OCI360_CRED'
+SQL> DEF oci360_adb_uri  = 'https://objectstorage.us-ashburn-1.oraclecloud.com/n/xxx/b/oci360/o/'
+SQL> @oci360.sql
+```
+
 ### DEBUG
 
 Valid values are: "OFF" (default) or "ON".

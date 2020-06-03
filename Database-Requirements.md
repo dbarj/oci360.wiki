@@ -1,6 +1,8 @@
 ### Oracle Database requirement for OCI360 ###
 
-You can run OCI360 on any Oracle Database that meets the following requisites:
+OCI360 is compatible to execute in Autonomous Database (even in the Always Free option). No DB installation steps are required in this case.
+
+However, you can also run OCI360 on any Oracle Database that meets the following requisites:
 
 - Must be 12.2 or newer release (as **DBMS_JSON** is only available from this release).
 - COMPATIBLE parameter must be set to at least '12.2' (for **Long Identifiers**).
