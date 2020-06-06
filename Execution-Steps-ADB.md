@@ -1,0 +1,188 @@
+### 1 - DOWNLOAD LATEST VERSION OF OCI360
+
+Download and unzip the oci360 master repo into your computer:
+```
+[oracle@orasrv ~]$ wget -O oci360.zip https://github.com/dbarj/oci360/archive/master.zip
+[oracle@orasrv ~]$ sha1sum oci360.zip
+eaced7a92f88bfcff4176e6651cb6e556cbe4794  oci360.zip
+[oracle@orasrv ~]$ unzip oci360.zip
+[oracle@orasrv ~]$ mv oci360-master/ oci360/
+```
+
+### 2 - CREATE TOOL OUTPUT FOLDER AND DATABASE USER
+
+Connect to your Autonomous Database Instance and create a user for OCI360.
+
+__PS: For more information about the required grants, check the [DB User Privileges](DB-User-Privileges) page.__
+
+```
+[oracle@orasrv ~]$ mkdir /home/oracle/oci360_out/rjten
+[oracle@orasrv ~]$ sqlplus admin/xxx@oci360_medium
+
+Connected to:
+Oracle Database 18c Enterprise Edition Release 18.0.0.0.0 - Production
+Version 18.4.0.0.0
+
+SQL> create user RJTEN identified by "oracle";
+SQL> alter user RJTEN default tablespace DATA quota unlimited on DATA;
+SQL> grant CREATE SESSION, ALTER SESSION, CREATE SEQUENCE, CREATE TABLE, CREATE VIEW to RJTEN;
+SQL> grant SELECT on SYS.GV_$INSTANCE to RJTEN;
+SQL> grant SELECT on SYS.GV_$OSSTAT to RJTEN;
+SQL> grant SELECT on SYS.GV_$SYSTEM_PARAMETER2 to RJTEN;
+SQL> grant SELECT on SYS.V_$DATABASE to RJTEN;
+SQL> grant SELECT on SYS.V_$INSTANCE to RJTEN;
+SQL> grant SELECT on SYS.V_$PARAMETER to RJTEN;
+SQL> grant SELECT on SYS.V_$PARAMETER2 to RJTEN;
+SQL> grant SELECT on SYS.V_$PROCESS to RJTEN;
+SQL> grant SELECT on SYS.V_$SESSION to RJTEN;
+SQL> grant SELECT on SYS.V_$SYSTEM_PARAMETER2 to RJTEN;
+SQL> grant EXECUTE on SYS.DBMS_LOCK to RJTEN;
+SQL> grant EXECUTE on DBMS_CLOUD to RJTEN;
+SQL> grant READ on directory DATA_PUMP_DIR to RJTEN;
+
+SQL> exit
+```
+
+Now connect to your Autonomous Database Instance with the created user and create a credential to access the bucket.
+
+__PS: For more information about this bucket requirement, check the [Oracle ADB](Oracle-Autonomous-Database) page.__
+
+```
+[oracle@orasrv ~]$ sqlplus rjten/xxx@oci360_medium
+
+Connected to:
+Oracle Database 18c Enterprise Edition Release 18.0.0.0.0 - Production
+Version 18.4.0.0.0
+
+SQL> BEGIN
+DBMS_CLOUD.CREATE_CREDENTIAL (
+  credential_name => 'OCI360_CRED',
+  user_ocid       => 'ocid1.user.oc1..xxx',
+  tenancy_ocid    => 'ocid1.tenancy.oc1..xxx',
+  private_key     => '-----BEGIN RSA PRIVATE KEY-----
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx==
+-----END RSA PRIVATE KEY-----',
+  fingerprint     => 'aa:aa:aa:aa:aa:aa:aa:aa:aa:aa:aa:aa:aa:aa:aa:aa');
+END;
+/
+
+PL/SQL procedure successfully completed.
+
+SQL> exit
+```
+
+### 3 - GENERATE JSON EXPORT
+
+_**The steps 1 and 2 just need to be executed once per tenancy. If you want to regenerate your OCI360 output, just consider the steps from here.**_
+
+Call the JSON exporter tool to export all your tenancy info into a zip file.
+
+```
+[oracle@orasrv ~]$ cd /home/oracle/oci360_out/rjten
+[oracle@orasrv rjten]$ /home/oracle/oci360/sh/oci_json_export.sh ALL_REGIONS
+Starting region sa-saopaulo-1.
+Starting region us-ashburn-1.
+Starting region ap-sydney-1.
+Processing "oci_bv_boot-volume-backup.json" in sa-saopaulo-1.
+Processing "oci_bv_boot-volume-backup.json" in us-ashburn-1.
+Processing "oci_bv_boot-volume-backup.json" in ap-sydney-1.
+Processing "oci_bv_boot-volume-kms-key.json" in us-ashburn-1.
+Processing "oci_bv_boot-volume-kms-key.json" in sa-saopaulo-1.
+Processing "oci_bv_boot-volume-kms-key.json" in ap-sydney-1.
+Processing "oci_bv_boot-volume.json" in sa-saopaulo-1.
+...
+[oracle@orasrv rjten]$ ls -l
+total 252
+-rw-r--r--. 1 oracle oinstall 67200 Dec 31 14:35 oci_json_export_20191231130255_ap-sydney-1.zip
+-rw-r--r--. 1 oracle oinstall 87269 Dec 31 14:39 oci_json_export_20191231130255_sa-saopaulo-1.zip
+-rw-r--r--. 1 oracle oinstall 84418 Dec 31 14:45 oci_json_export_20191231130255_us-ashburn-1.zip
+```
+
+__PS 1: oci_json_export tool is hosted at https://github.com/dbarj/oci-scripts. The step-by-step instructions of how to run it is available at https://www.dbarj.com.br/en/2018/10/howto-backup-oracle-cloud-infrastructure-metadata/.__
+
+__PS 2: If the export is taking too much time on a given object type, you can skip it using exporting OCI_JSON_EXCLUDE variable.__
+
+### 4 - MERGE THE OUTPUT FILE IF MULTIPLE REGIONS
+
+This step is only valid if you are subscribed to multiple regions and the command above generated multiple zip files (one per region).
+
+The merger shell-script will concatenate all of them into a single zip. In the example below, I'm concatenating 3 region zips in a single file:
+
+```
+[oracle@orasrv ~]$ cd /home/oracle/oci360_out/rjten
+[oracle@orasrv rjten]$ /home/oracle/oci360/sh/oci_json_merger.sh "oci_json_export_20191231130255_*.zip" oci_json_export_20191231130255.zip
+[oracle@orasrv rjten]$ ls -l
+total 364
+-rw-r--r--. 1 oracle oinstall 123250 Dec 31 14:54 oci_json_export_20191231130255.zip
+-rw-r--r--. 1 oracle oinstall  67200 Dec 31 14:35 oci_json_export_20191231130255_ap-sydney-1.zip
+-rw-r--r--. 1 oracle oinstall  87269 Dec 31 14:39 oci_json_export_20191231130255_sa-saopaulo-1.zip
+-rw-r--r--. 1 oracle oinstall  84418 Dec 31 14:45 oci_json_export_20191231130255_us-ashburn-1.zip
+[oracle@orasrv rjten]$ rm -f oci_json_export_20191231130255_*.zip
+[oracle@orasrv rjten]$ ls -l
+total 124
+-rw-r--r--. 1 oracle oinstall 123250 Dec 31 14:54 oci_json_export_20191231130255.zip
+```
+
+### 5 - UPLOAD THE ZIP FILE INTO THE OCI BUCKET
+
+This step will upload all the files generated within the zip file above into the Obejct Storage Bucket, in order to be read by the ADB.
+
+```
+[oracle@orasrv ~]$ cd /home/oracle/oci360_out/rjten
+[oracle@orasrv rjten]$ export OCI_UP_GZIP=1
+[oracle@orasrv rjten]$ /home/oracle/oci360/sh/oci_bucket_upload.sh oci360 oci_json_export_20191231130255.zip
+Checking if bucket is accessible.
+Uploading ZIP files..
+Unzipping and gziping "oci_bv_boot-volume.json".
+Unzipping and gziping "oci_bv_volume-backup-policy.json".
+Unzipping and gziping "oci_bv_volume.json".
+Unzipping and gziping "oci_compute_boot-volume-attachment.json".
+...
+```
+
+### 6 - RUN OCI360
+
+Finally call OCI360:
+
+```
+[oracle@orasrv rjten]$ cd /home/oracle/oci360/
+[oracle@orasrv oci360]$ sqlplus rjten/xxx@oci360_medium
+
+Connected to:
+Oracle Database 18c Enterprise Edition Release 18.0.0.0.0 - Production
+Version 18.4.0.0.0
+
+SQL> DEF moat369_pre_sw_output_fdr = '/home/oracle/oci360_out/rjten'
+SQL> DEF oci360_adb_cred = 'OCI360_CRED'
+SQL> DEF oci360_adb_uri  = 'https://objectstorage.us-ashburn-1.oraclecloud.com/n/xxx/b/oci360/o/'
+SQL> @oci360.sql
+Wrote file original_settings
+
+Getting JSON Files
+Please wait ...
+
+...
+...
+"End oci360. Output: /home/oracle/oci360_out/rjten/oci360_20200104_2042.zip"
+Disconnected from Oracle Database 18c Enterprise Edition Release 18.0.0.0.0 - Production
+Version 18.4.0.0.0
+[oracle@orasrv oci360_old]$
+```
+
+__PS: For more information about __DEFINE__ variables that can change the script behaviour, check the [Control Variables](Control-Variables) page.__
+
+### 6 - DOWNLOAD, UNZIP AND OPEN THE OCI360 OUTPUT FILE
+
+- Download and Unzip output oci360_YYYYMMDD_HH24MI.zip into a directory on your PC
+- Review main html file 00001_oci360_index.html

@@ -99,11 +99,11 @@ SQL> @oci360.sql
 
 ### oci360_pre_obj_schema
 
-Provide the "DATABASE USER" for generating the OCI360 tables. This parameter is optional.
+Provide the "DATABASE USER" for generating the OCI360 tables. This parameter is optional and will only be used when you are connected as SYS.
 
 Notes:
 - If not specified, the output will be placed on the same user who is running __oci360.sql__ code.
-- Useful if you run the OCI360 as SYS or DBA user and wants to place the generated tables into another database account.
+- Useful if you run the OCI360 as SYS and wants to place the generated tables into another database account.
 - Note that if you run the code as SYS and don't specify this parameter, it will default to SYSTEM.
 
 Example:
