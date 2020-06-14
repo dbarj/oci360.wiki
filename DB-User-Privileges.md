@@ -1,6 +1,6 @@
 To run OCI360 tool and handle all the generated metadata, you need to have a database user with the following required privileges:
 
-### System Privileges
+## System Privileges
 
 The following system privileges are required:
 
@@ -10,12 +10,12 @@ The following system privileges are required:
 - CREATE TABLE
 - CREATE VIEW
 
-### Tablespace Quota
+## Tablespace Quota
 
 You need to give to the user quota on his default tablespace:
 - ALTER USER XXX DEFAULT TABLESPACE YYY QUOTA UNLIMITED ON YYY;
 
-### Object Privileges
+## Object Privileges
 
 The following object privileges are required:
 
@@ -35,9 +35,9 @@ The following object privileges are required:
 
 _PS: SYS.UTL_FILE is required to read/write the JSON files from directories and load within DB tables._
 
-### Extra Privileges
+## Extra Privileges
 
-## Local Database
+### Local Database
 
 When running on a local database, the tool will read the JSON files from the directory where the OCI360 output is located.
 
@@ -51,7 +51,7 @@ OR
 - CREATE ANY DIRECTORY
 - DROP ANY DIRECTORY
 
-## Autonomous Database
+### Autonomous Database
 
 When running on an ADB, the tool will read the JSON files from the object storage bucket where the OCI360 output is located.
 
@@ -77,9 +77,9 @@ END;
 /
 ```
 
-### Examples
+## Examples
 
-## Example 1 - For local databases only
+### Example 1 - For local databases only
 
 Creating a schema to handle the OCI360 objects and execute the tool. In this example, the schema name will be OCI360ACC:
 
@@ -140,7 +140,7 @@ SQL> grant READ,WRITE on directory OCI360DIR to OCI360ACC;
 Grant succeeded.
 ```
 
-## Example 2 - For Autonomous Databases only
+### Example 2 - For Autonomous Databases only
 
 Creating a schema to handle the OCI360 objects and execute the tool. In this example, the schema name will be OCI360ACC:
 
