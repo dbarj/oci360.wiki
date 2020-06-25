@@ -629,7 +629,7 @@ Now you need to create a file to store the credentials to connect on the DB inst
 
 ### 11.1 Store user/pass in text format
 
-Set the connection string for your xepdb1 as sys in oci360.cfg file:
+Set the connection string for your xepdb1 in oci360.cfg file:
 
 ```sh
 [OCI360]$ echo "v_conn='oci360/xxx@localhost:1521/xepdb1'" > ~/oci360_tool/scripts/oci360.cfg
