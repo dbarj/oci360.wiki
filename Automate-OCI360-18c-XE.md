@@ -282,6 +282,7 @@ Test connection:
 
 ```sh
 SQL> conn sys/oracle@localhost:1521/xepdb1 as sysdba
+Connected.
 SQL> show pdbs
 
     CON_ID                       CON_NAME  OPEN MODE RESTRICTED
@@ -294,6 +295,7 @@ Enable Extended String for the pluggable database. This is required by OCI360.
 
 ```sql
 SQL> conn sys/oracle@localhost:1521/xepdb1 as sysdba
+Connected.
 SQL> shutdown immediate;
 Pluggable Database closed.
 SQL> startup upgrade;
@@ -317,6 +319,7 @@ Create a schema to handle the OCI360 tables for your tenancy. To use the least p
 
 ```sql
 SQL> conn sys/oracle@localhost:1521/xepdb1 as sysdba
+Connected.
 SQL> create user OCI360 identified by "xxx";
 User created.
 SQL> alter user OCI360 default tablespace USER quota unlimited on USER;
@@ -436,6 +439,7 @@ Don't forget to put the database in open state again:
 
 ```sql
 SQL> conn / as sysdba
+Connected.
 SQL> show pdbs
 
     CON_ID                       CON_NAME  OPEN MODE  RESTRICTED
