@@ -1,6 +1,6 @@
 # Introduction
 
-This page will give you a walkthrough of how to Deploy the OCI360 on a Compute Instance in your tenancy that will create a new report every X minutes and make it available via web server. The next steps are applicable only if you are planning the OCI360 tool with a local Oracle Database 18c XE. For using it with Oracle Autonomous DB, please check the other topic.
+This page will give you a walk-through of how to Deploy the OCI360 on a Compute Instance in your tenancy that will create a new report every X minutes and make it available via web server. The next steps are applicable only if you are planning the OCI360 tool with a local Oracle Database 18c XE. For using it with Oracle Autonomous DB, please check the other topic.
 
 - [Introduction](#introduction)
 - [Pre-requisites](#pre-requisites)
@@ -140,7 +140,7 @@ Complete!
 
 Next, download Oracle 18c XE from [https://www.oracle.com/technetwork/database/database-technologies/express-edition/downloads/index.html](https://www.oracle.com/technetwork/database/database-technologies/express-edition/downloads/index.html)
 
-You can download it straight to the server using wget, if you get the download link after the download starts on your brownser.
+You can download it straight to the server using wget, if you get the download link after the download starts on your browser.
 
 The URL below is just an example. **Don't use it or it will fail**. You will need to get a new one using the steps above.
 
@@ -761,7 +761,7 @@ EOF
 
 That's all you need to set in your compute side. Now you need to tell your tenancy that this compute can make REST API calls using the internal API.
 
-Now, connect on OCI webconsole and create:
+Now, connect on OCI web-console and create:
 
 1. Dynamic Group, named OCI360_DG with the simple rule include your own machine OCID:
       1. Name: OCI360_DG
