@@ -2,6 +2,33 @@
 
 This page will give you a walkthrough of how to Deploy the OCI360 on a Compute Instance in your tenancy that will create a new report every X minutes and make it available via web server. The next steps are applicable only if you are planning the OCI360 tool with a local Oracle Database 18c XE. For ADB, please check the other topic.
 
+- [Introduction](#introduction)
+- [Pre-requisites](#pre-requisites)
+- [Installation Steps](#installation-steps)
+  - [1. Mount the Attached Block Volume Disk in the new compute](#1-mount-the-attached-block-volume-disk-in-the-new-compute)
+  - [2. Create the OS user for OCI360 tool](#2-create-the-os-user-for-oci360-tool)
+  - [3. Install the Oracle Database Server](#3-install-the-oracle-database-server)
+  - [4. Configure the Oracle Database](#4-configure-the-oracle-database)
+  - [5. Take a full backup of the database](#5-take-a-full-backup-of-the-database)
+  - [6. Configure oci360 OS profile](#6-configure-oci360-os-profile)
+  - [7. Install oci-cli](#7-install-oci-cli)
+  - [8. Install jq (json query)](#8-install-jq-json-query)
+  - [9. Install and configure apache](#9-install-and-configure-apache)
+  - [10. Create the oci360 folders and config files](#10-create-the-oci360-folders-and-config-files)
+  - [11. Store database connection info](#11-store-database-connection-info)
+    - [11.1 Store user/pass in text format](#111-store-userpass-in-text-format)
+    - [11.2 Store user/pass in Wallet](#112-store-userpass-in-wallet)
+  - [12. Setup oci-cli](#12-setup-oci-cli)
+    - [12.1 Instance_principal method](#121-instance_principal-method)
+    - [12.1 API Key method](#121-api-key-method)
+  - [13. Deploy OCI360 files in their folders](#13-deploy-oci360-files-in-their-folders)
+  - [14. Enable oci360 auto-execution](#14-enable-oci360-auto-execution)
+  - [15. Run OCI360 manually and check logs](#15-run-oci360-manually-and-check-logs)
+- [Optional Steps](#optional-steps)
+  - [16. Add usage info in OCI360:](#16-add-usage-info-in-oci360)
+  - [17. Add billing info in OCI360:](#17-add-billing-info-in-oci360)
+
+
 # Pre-requisites
 
 Deploy a new server with the following specifications in OCI:
@@ -90,7 +117,7 @@ Umount and mount to test:
 
 Create the OCI360 user:
 
-```
+```sh
 [ROOT]# useradd -g users -m -d /u01/oci360/ oci360
 [ROOT]# ls -la /u01/
 total 4
@@ -103,7 +130,7 @@ drwx------.  2 oci360 users   62 May 20 15:31 oci360
 
 First, you have to install the oracle-database-preinstall yum package to deploy all the pre-requirements:
 
-```
+```sh
 [ROOT]# yum -y install oracle-database-preinstall-18c.x86_64
 Loaded plugins: langpacks, ulninfo
 Resolving Dependencies
@@ -118,11 +145,7 @@ You can download it straight to the server using wget, if you get the download l
 The URL below is just an example. *Don't use it or it will fail*. You will need to get a new one using the steps above.
 
 ```sh
-[ROOT]# wget https://download.oracle.com/otn/linux/oracle18c/xe/oracle-database-xe-18c-1.0-1.x86_64.rpm?AuthParam=1568145465_8abb32d0dbc510735e9ecaa5e95064c2 -O oracle-database-xe-18c-1.0-1.x86_64.rpm
-Resolving download.oracle.com (download.oracle.com)... 23.32.80.11
-Connecting to download.oracle.com (download.oracle.com)|23.32.80.11|:443... connected.
-HTTP request sent, awaiting response... 200 OK
-Length: 2574155124 (2.4G) [application/x-redhat-package-manager]
+[ROOT]# wget -nv -O oracle-database-xe-18c-1.0-1.x86_64.rpm https://download.oracle.com/otn/linux/oracle18c/xe/oracle-database-xe-18c-1.0-1.x86_64.rpm?AuthParam=1568145465_8abb32d0dbc510735e9ecaa5e95064c2
 Saving to: ‘oracle-database-xe-18c-1.0-1.x86_64.rpm’
 ```
 
@@ -324,7 +347,7 @@ SQL> grant EXECUTE on SYS.DBMS_LOCK to OCI360;
 Grant succeeded.
 SQL> grant EXECUTE on SYS.UTL_FILE to OCI360;
 Grant succeeded.
-SQL> create directory OCI360_DIR as '/home/oracle/oci360_out/';
+SQL> create directory OCI360_DIR as '/u01/oci360/oci360_tool/out/';
 Directory created.
 SQL> grant READ, WRITE on directory OCI360_DIR to OCI360;
 Grant succeeded.
@@ -424,7 +447,7 @@ SQL> alter database open;
 
 ## 6. Configure oci360 OS profile
 
-Add to the oci360 account the ORACLE\_HOME and PATH info on its profile.
+Add to the oci360 account the ORACLE_HOME and PATH info on its profile.
 
 ```sh
 [ROOT]# su – oci360
@@ -477,11 +500,7 @@ Complete!
 Only if the command above **does not work** , you can also deploy it manually. Check https://github.com/oracle/oci-cli for more details.
 
 ```sh
-[OCI360]$ wget https://raw.githubusercontent.com/oracle/oci-cli/master/scripts/install/install.sh
-Resolving raw.githubusercontent.com (raw.githubusercontent.com)... 151.101.200.133
-Connecting to raw.githubusercontent.com (raw.githubusercontent.com)|151.101.200.133|:443... connected.
-HTTP request sent, awaiting response... 200 OK
-Length: 13968 (14K) [text/plain]
+[OCI360]$ wget -nv https://raw.githubusercontent.com/oracle/oci-cli/master/scripts/install/install.sh
 Saving to: ‘install.sh’
 ...
 [OCI360]$ bash install.sh --accept-all-defaults --exec-dir ~/oracle-cli/bin/ --install-dir ~/oracle-cli/lib/
@@ -511,7 +530,7 @@ If the command above does not work, you can also deploy it manually:
 
 ```sh
 [OCI360]$ mkdir ~/bin/
-[OCI360]$ wget https://github.com/stedolan/jq/releases/download/jq-1.6/jq-linux64 -O ~/bin/jq
+[OCI360]$ wget -nv -O ~/bin/jq https://github.com/stedolan/jq/releases/download/jq-1.6/jq-linux64
 [OCI360]$ chmod +x ~/bin/jq
 [OCI360]$ ~/bin/jq -V
 jq-1.6
@@ -679,7 +698,7 @@ Now let's create a local sqlnet config to point to our wallet (copy and paste al
 
 ```sh
 [OCI360]$ cat << 'EOF' > ~/oci360_tool/scripts/sqlnet.ora
-WALLET_LOCATION=(SOURCE=(METHOD=FILE)(METHOD_DATA=(DIRECTORY=/u01/oci360/oci360/scripts)))
+WALLET_LOCATION=(SOURCE=(METHOD=FILE)(METHOD_DATA=(DIRECTORY=/u01/oci360/oci360_tool/scripts)))
 SQLNET.WALLET_OVERRIDE = TRUE
 EOF
 ```
@@ -715,7 +734,7 @@ SQL>
 
 Now it's time to setup your oci-cli utility so the export phase of oci360 can run without any issues. To do that, you have 2 options:
 
-- Make oci-cli authenticate to the API using instance\_principal method (if this host in inside the OCI tenancy that you are reading from)
+- Make oci-cli authenticate to the API using instance_principal method (if this host in inside the OCI tenancy that you are reading from)
 - Create a read-only user in your OCI web console tenancy and authenticate through API Key.
 
 ### 12.1 Instance_principal method
@@ -832,7 +851,7 @@ Let's do a trial run. We will simple run the crontab line in nohup mode:
 
 After it completes, now you can test the output accessing your server at: [http://YOURSERVER/oci360/](http://YOURSERVER/oci360/)
 
-The output will also be in a zip format and available at ~/oci360\_out/processed/
+The output will also be in a zip format and available at ~/oci360_tool/out/processed/
 
 # Optional Steps
 
