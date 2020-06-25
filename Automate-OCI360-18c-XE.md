@@ -1,6 +1,6 @@
 # Introduction
 
-This page will give you a walkthrough of how to Deploy the OCI360 on a Compute Instance in your tenancy that will create a new report every X minutes and make it available via web server. The next steps are applicable only if you are planning the OCI360 tool with a local Oracle Database 18c XE. For ADB, please check the other topic.
+This page will give you a walkthrough of how to Deploy the OCI360 on a Compute Instance in your tenancy that will create a new report every X minutes and make it available via web server. The next steps are applicable only if you are planning the OCI360 tool with a local Oracle Database 18c XE. For using it with Oracle Autonomous DB, please check the other topic.
 
 - [Introduction](#introduction)
 - [Pre-requisites](#pre-requisites)
@@ -281,6 +281,7 @@ Add to the oracle account the default database info to allow fast connection.
 Test connection:
 
 ```sh
+[ORACLE]$ sqlplus /nolog
 SQL> conn sys/oracle@localhost:1521/xepdb1 as sysdba
 Connected.
 SQL> show pdbs
@@ -294,6 +295,7 @@ SQL>
 Enable Extended String for the pluggable database. This is required by OCI360.
 
 ```sql
+[ORACLE]$ sqlplus /nolog
 SQL> conn sys/oracle@localhost:1521/xepdb1 as sysdba
 Connected.
 SQL> shutdown immediate;
@@ -318,6 +320,7 @@ SQL>
 Create a schema to handle the OCI360 tables for your tenancy. To use the least privilege principle, just give the grants below instead of DBA:
 
 ```sql
+[ORACLE]$ sqlplus /nolog
 SQL> conn sys/oracle@localhost:1521/xepdb1 as sysdba
 Connected.
 SQL> create user OCI360 identified by "xxx";
@@ -438,6 +441,7 @@ Nice, the backup is now just using 471M and will allow a fast database redeploym
 Don't forget to put the database in open state again:
 
 ```sql
+[ORACLE]$ sqlplus /nolog
 SQL> conn / as sysdba
 Connected.
 SQL> show pdbs
@@ -464,18 +468,9 @@ Add to the oci360 account the ORACLE_HOME and PATH info on its profile.
 Test the connection:
 
 ```sql
-[OCI360]$ sqlplus oci360/xxx@localhost:1521/xepdb1
-
-SQL*Plus: Release 18.0.0.0.0 - Production on Wed Sep 11 12:55:02 2019
-Version 18.4.0.0.0
-
-Copyright (c) 1982, 2018, Oracle.  All rights reserved.
-
-
-Connected to:
-Oracle Database 18c Express Edition Release 18.0.0.0.0 - Production
-Version 18.4.0.0.0
-
+[OCI360]$ sqlplus /nolog
+SQL> conn oci360/xxx@localhost:1521/xepdb1
+Connected.
 SQL>
 ```
 
@@ -758,7 +753,7 @@ Now, create a ~/.oci/config file, specifying into it just your tenancy OCID and 
 [OCI360]$ mkdir ~/.oci/
 [OCI360]$ cat << 'EOF' > ~/.oci/config
 [DEFAULT]
-tenancy=ocid1.tenancy.oc1..aaaaaaaafko2c4fl45bbwaanvueeij5enimcnfrirb4tqiqmeytcmpsxmhta
+tenancy=ocid1.tenancy.oc1..xxx
 region=us-ashburn-1
 EOF
 [OCI360]$ chmod 600 ~/.oci/config
