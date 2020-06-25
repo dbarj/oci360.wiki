@@ -56,7 +56,7 @@ You can check it with lsblk command:
 ```sh
 [ROOT]# lsblk
 NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINT
-sdb      8:16   0   50G  0 disk
+sdb      8:16   0  100G  0 disk
 sda      8:0    0 46.6G  0 disk
 ├─sda2   8:2    0    8G  0 part [SWAP]
 ├─sda3   8:3    0 38.4G  0 part /
@@ -142,7 +142,7 @@ Next, download Oracle 18c XE from [https://www.oracle.com/technetwork/database/d
 
 You can download it straight to the server using wget, if you get the download link after the download starts on your brownser.
 
-The URL below is just an example. *Don't use it or it will fail*. You will need to get a new one using the steps above.
+The URL below is just an example. **Don't use it or it will fail**. You will need to get a new one using the steps above.
 
 ```sh
 [ROOT]# wget -nv -O oracle-database-xe-18c-1.0-1.x86_64.rpm https://download.oracle.com/otn/linux/oracle18c/xe/oracle-database-xe-18c-1.0-1.x86_64.rpm?AuthParam=1568145465_8abb32d0dbc510735e9ecaa5e95064c2
