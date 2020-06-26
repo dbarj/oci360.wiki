@@ -12,30 +12,30 @@ eaced7a92f88bfcff4176e6651cb6e556cbe4794  oci360.zip
 ### 2 - CREATE TOOL OUTPUT FOLDER AND DATABASE USER
 
 ```
-[oracle@orasrv ~]$ mkdir /home/oracle/oci360_out/rjten
-[oracle@orasrv ~]$ sqlplus sys/oracle@localhost:1521/xepdb1 as sysdba
+[oracle@orasrv ~]$ mkdir /home/oracle/oci360_out/
+[oracle@orasrv ~]$ sqlplus sys/xxx@localhost:1521/xepdb1 as sysdba
 
 Connected to:
 Oracle Database 18c Express Edition Release 18.0.0.0.0 - Production
 Version 18.4.0.0.0
 
-SQL> create user RJTEN identified by "oracle";
-SQL> alter user RJTEN default tablespace USERS quota unlimited on USERS;
-SQL> grant CREATE SESSION, ALTER SESSION, CREATE SEQUENCE, CREATE TABLE, CREATE VIEW to RJTEN;
-SQL> grant SELECT on SYS.GV_$INSTANCE to RJTEN;
-SQL> grant SELECT on SYS.GV_$OSSTAT to RJTEN;
-SQL> grant SELECT on SYS.GV_$SYSTEM_PARAMETER2 to RJTEN;
-SQL> grant SELECT on SYS.V_$DATABASE to RJTEN;
-SQL> grant SELECT on SYS.V_$INSTANCE to RJTEN;
-SQL> grant SELECT on SYS.V_$PARAMETER to RJTEN;
-SQL> grant SELECT on SYS.V_$PARAMETER2 to RJTEN;
-SQL> grant SELECT on SYS.V_$PROCESS to RJTEN;
-SQL> grant SELECT on SYS.V_$SESSION to RJTEN;
-SQL> grant SELECT on SYS.V_$SYSTEM_PARAMETER2 to RJTEN;
-SQL> grant EXECUTE on SYS.DBMS_LOCK to RJTEN;
-SQL> grant EXECUTE on SYS.UTL_FILE to RJTEN;
-SQL> create directory OCI360DIR_RJTEN as '/home/oracle/oci360_out/rjten/';
-SQL> grant READ,WRITE on directory OCI360DIR_RJTEN to RJTEN;
+SQL> create user OCI360 identified by "xxx";
+SQL> alter user OCI360 default tablespace USERS quota unlimited on USERS;
+SQL> grant CREATE SESSION, ALTER SESSION, CREATE SEQUENCE, CREATE TABLE, CREATE VIEW to OCI360;
+SQL> grant SELECT on SYS.GV_$INSTANCE to OCI360;
+SQL> grant SELECT on SYS.GV_$OSSTAT to OCI360;
+SQL> grant SELECT on SYS.GV_$SYSTEM_PARAMETER2 to OCI360;
+SQL> grant SELECT on SYS.V_$DATABASE to OCI360;
+SQL> grant SELECT on SYS.V_$INSTANCE to OCI360;
+SQL> grant SELECT on SYS.V_$PARAMETER to OCI360;
+SQL> grant SELECT on SYS.V_$PARAMETER2 to OCI360;
+SQL> grant SELECT on SYS.V_$PROCESS to OCI360;
+SQL> grant SELECT on SYS.V_$SESSION to OCI360;
+SQL> grant SELECT on SYS.V_$SYSTEM_PARAMETER2 to OCI360;
+SQL> grant EXECUTE on SYS.DBMS_LOCK to OCI360;
+SQL> grant EXECUTE on SYS.UTL_FILE to OCI360;
+SQL> create directory OCI360DIR_RJTEN as '/home/oracle/oci360_out/';
+SQL> grant READ,WRITE on directory OCI360DIR_RJTEN to OCI360;
 
 SQL> exit
 ```
@@ -49,8 +49,8 @@ _**The steps 1 and 2 just need to be executed once per tenancy. If you want to r
 Call the JSON exporter tool to export all your tenancy info into a zip file.
 
 ```
-[oracle@orasrv ~]$ cd /home/oracle/oci360_out/rjten
-[oracle@orasrv rjten]$ /home/oracle/oci360/sh/oci_json_export.sh ALL_REGIONS
+[oracle@orasrv ~]$ cd /home/oracle/oci360_out/
+[oracle@orasrv oci360_out]$ /home/oracle/oci360/sh/oci_json_export.sh ALL_REGIONS
 Starting region sa-saopaulo-1.
 Starting region us-ashburn-1.
 Starting region ap-sydney-1.
@@ -62,7 +62,7 @@ Processing "oci_bv_boot-volume-kms-key.json" in sa-saopaulo-1.
 Processing "oci_bv_boot-volume-kms-key.json" in ap-sydney-1.
 Processing "oci_bv_boot-volume.json" in sa-saopaulo-1.
 ...
-[oracle@orasrv rjten]$ ls -l
+[oracle@orasrv oci360_out]$ ls -l
 total 252
 -rw-r--r--. 1 oracle oinstall 67200 Dec 31 14:35 oci_json_export_20191231130255_ap-sydney-1.zip
 -rw-r--r--. 1 oracle oinstall 87269 Dec 31 14:39 oci_json_export_20191231130255_sa-saopaulo-1.zip
@@ -80,16 +80,16 @@ This step is only valid if you are subscribed to multiple regions and the comman
 The merger shell-script will concatenate all of them into a single zip. In the example below, I'm concatenating 3 region zips in a single file:
 
 ```
-[oracle@orasrv ~]$ cd /home/oracle/oci360_out/rjten
-[oracle@orasrv rjten]$ /home/oracle/oci360/sh/oci_json_merger.sh "oci_json_export_20191231130255_*.zip" oci_json_export_20191231130255.zip
-[oracle@orasrv rjten]$ ls -l
+[oracle@orasrv ~]$ cd /home/oracle/oci360_out/
+[oracle@orasrv oci360_out]$ /home/oracle/oci360/sh/oci_json_merger.sh "oci_json_export_20191231130255_*.zip" oci_json_export_20191231130255.zip
+[oracle@orasrv oci360_out]$ ls -l
 total 364
 -rw-r--r--. 1 oracle oinstall 123250 Dec 31 14:54 oci_json_export_20191231130255.zip
 -rw-r--r--. 1 oracle oinstall  67200 Dec 31 14:35 oci_json_export_20191231130255_ap-sydney-1.zip
 -rw-r--r--. 1 oracle oinstall  87269 Dec 31 14:39 oci_json_export_20191231130255_sa-saopaulo-1.zip
 -rw-r--r--. 1 oracle oinstall  84418 Dec 31 14:45 oci_json_export_20191231130255_us-ashburn-1.zip
-[oracle@orasrv rjten]$ rm -f oci_json_export_20191231130255_*.zip
-[oracle@orasrv rjten]$ ls -l
+[oracle@orasrv oci360_out]$ rm -f oci_json_export_20191231130255_*.zip
+[oracle@orasrv oci360_out]$ ls -l
 total 124
 -rw-r--r--. 1 oracle oinstall 123250 Dec 31 14:54 oci_json_export_20191231130255.zip
 ```
@@ -99,14 +99,14 @@ total 124
 Finally call OCI360:
 
 ```
-[oracle@orasrv rjten]$ cd /home/oracle/oci360/
-[oracle@orasrv oci360]$ sqlplus rjten/oracle@localhost:1521/xepdb1
+[oracle@orasrv ~]$ cd /home/oracle/oci360/
+[oracle@orasrv oci360]$ sqlplus oci360/xxx@localhost:1521/xepdb1
 
 Connected to:
 Oracle Database 18c Express Edition Release 18.0.0.0.0 - Production
 Version 18.4.0.0.0
 
-SQL> DEF moat369_pre_sw_output_fdr = '/home/oracle/oci360_out/rjten'
+SQL> DEF moat369_pre_sw_output_fdr = '/home/oracle/oci360_out/'
 SQL> @oci360.sql
 Wrote file original_settings
 
@@ -115,10 +115,10 @@ Please wait ...
 
 ...
 ...
-"End oci360. Output: /home/oracle/oci360_out/rjten/oci360_20200104_2042.zip"
+"End oci360. Output: /home/oracle/oci360_out/oci360_20200104_2042.zip"
 Disconnected from Oracle Database 18c Express Edition Release 18.0.0.0.0 - Production
 Version 18.4.0.0.0
-[oracle@orasrv oci360_old]$
+[oracle@orasrv oci360]$
 ```
 
 __PS: For more information about __DEFINE__ variables that can change the script behaviour, check the [Control Variables](Control-Variables) page.__

@@ -16,29 +16,29 @@ Connect to your Autonomous Database Instance and create a user for OCI360.
 __PS: For more information about the required grants, check the [DB User Privileges](DB-User-Privileges) page.__
 
 ```
-[oracle@orasrv ~]$ mkdir /home/oracle/oci360_out/rjten
+[oracle@orasrv ~]$ mkdir /home/oracle/oci360_out/
 [oracle@orasrv ~]$ sqlplus admin/xxx@oci360_medium
 
 Connected to:
 Oracle Database 18c Enterprise Edition Release 18.0.0.0.0 - Production
 Version 18.4.0.0.0
 
-SQL> create user RJTEN identified by "oracle";
-SQL> alter user RJTEN default tablespace DATA quota unlimited on DATA;
-SQL> grant CREATE SESSION, ALTER SESSION, CREATE SEQUENCE, CREATE TABLE, CREATE VIEW to RJTEN;
-SQL> grant SELECT on SYS.GV_$INSTANCE to RJTEN;
-SQL> grant SELECT on SYS.GV_$OSSTAT to RJTEN;
-SQL> grant SELECT on SYS.GV_$SYSTEM_PARAMETER2 to RJTEN;
-SQL> grant SELECT on SYS.V_$DATABASE to RJTEN;
-SQL> grant SELECT on SYS.V_$INSTANCE to RJTEN;
-SQL> grant SELECT on SYS.V_$PARAMETER to RJTEN;
-SQL> grant SELECT on SYS.V_$PARAMETER2 to RJTEN;
-SQL> grant SELECT on SYS.V_$PROCESS to RJTEN;
-SQL> grant SELECT on SYS.V_$SESSION to RJTEN;
-SQL> grant SELECT on SYS.V_$SYSTEM_PARAMETER2 to RJTEN;
-SQL> grant EXECUTE on SYS.DBMS_LOCK to RJTEN;
-SQL> grant EXECUTE on DBMS_CLOUD to RJTEN;
-SQL> grant READ on directory DATA_PUMP_DIR to RJTEN;
+SQL> create user OCI360 identified by "xxx";
+SQL> alter user OCI360 default tablespace DATA quota unlimited on DATA;
+SQL> grant CREATE SESSION, ALTER SESSION, CREATE SEQUENCE, CREATE TABLE, CREATE VIEW to OCI360;
+SQL> grant SELECT on SYS.GV_$INSTANCE to OCI360;
+SQL> grant SELECT on SYS.GV_$OSSTAT to OCI360;
+SQL> grant SELECT on SYS.GV_$SYSTEM_PARAMETER2 to OCI360;
+SQL> grant SELECT on SYS.V_$DATABASE to OCI360;
+SQL> grant SELECT on SYS.V_$INSTANCE to OCI360;
+SQL> grant SELECT on SYS.V_$PARAMETER to OCI360;
+SQL> grant SELECT on SYS.V_$PARAMETER2 to OCI360;
+SQL> grant SELECT on SYS.V_$PROCESS to OCI360;
+SQL> grant SELECT on SYS.V_$SESSION to OCI360;
+SQL> grant SELECT on SYS.V_$SYSTEM_PARAMETER2 to OCI360;
+SQL> grant EXECUTE on SYS.DBMS_LOCK to OCI360;
+SQL> grant EXECUTE on DBMS_CLOUD to OCI360;
+SQL> grant READ on directory DATA_PUMP_DIR to OCI360;
 
 SQL> exit
 ```
@@ -48,7 +48,7 @@ Now connect to your Autonomous Database Instance with the created user and creat
 __PS: For more information about this bucket requirement, check the [Oracle ADB](Oracle-Autonomous-Database) page.__
 
 ```
-[oracle@orasrv ~]$ sqlplus rjten/xxx@oci360_medium
+[oracle@orasrv ~]$ sqlplus oci360/xxx@oci360_medium
 
 Connected to:
 Oracle Database 18c Enterprise Edition Release 18.0.0.0.0 - Production
@@ -89,8 +89,8 @@ _**The steps 1 and 2 just need to be executed once per tenancy. If you want to r
 Call the JSON exporter tool to export all your tenancy info into a zip file.
 
 ```
-[oracle@orasrv ~]$ cd /home/oracle/oci360_out/rjten
-[oracle@orasrv rjten]$ /home/oracle/oci360/sh/oci_json_export.sh ALL_REGIONS
+[oracle@orasrv ~]$ cd /home/oracle/oci360_out/
+[oracle@orasrv oci360_out]$ /home/oracle/oci360/sh/oci_json_export.sh ALL_REGIONS
 Starting region sa-saopaulo-1.
 Starting region us-ashburn-1.
 Starting region ap-sydney-1.
@@ -102,7 +102,7 @@ Processing "oci_bv_boot-volume-kms-key.json" in sa-saopaulo-1.
 Processing "oci_bv_boot-volume-kms-key.json" in ap-sydney-1.
 Processing "oci_bv_boot-volume.json" in sa-saopaulo-1.
 ...
-[oracle@orasrv rjten]$ ls -l
+[oracle@orasrv oci360_out]$ ls -l
 total 252
 -rw-r--r--. 1 oracle oinstall 67200 Dec 31 14:35 oci_json_export_20191231130255_ap-sydney-1.zip
 -rw-r--r--. 1 oracle oinstall 87269 Dec 31 14:39 oci_json_export_20191231130255_sa-saopaulo-1.zip
@@ -120,16 +120,16 @@ This step is only valid if you are subscribed to multiple regions and the comman
 The merger shell-script will concatenate all of them into a single zip. In the example below, I'm concatenating 3 region zips in a single file:
 
 ```
-[oracle@orasrv ~]$ cd /home/oracle/oci360_out/rjten
-[oracle@orasrv rjten]$ /home/oracle/oci360/sh/oci_json_merger.sh "oci_json_export_20191231130255_*.zip" oci_json_export_20191231130255.zip
-[oracle@orasrv rjten]$ ls -l
+[oracle@orasrv ~]$ cd /home/oracle/oci360_out/
+[oracle@orasrv oci360_out]$ /home/oracle/oci360/sh/oci_json_merger.sh "oci_json_export_20191231130255_*.zip" oci_json_export_20191231130255.zip
+[oracle@orasrv oci360_out]$ ls -l
 total 364
 -rw-r--r--. 1 oracle oinstall 123250 Dec 31 14:54 oci_json_export_20191231130255.zip
 -rw-r--r--. 1 oracle oinstall  67200 Dec 31 14:35 oci_json_export_20191231130255_ap-sydney-1.zip
 -rw-r--r--. 1 oracle oinstall  87269 Dec 31 14:39 oci_json_export_20191231130255_sa-saopaulo-1.zip
 -rw-r--r--. 1 oracle oinstall  84418 Dec 31 14:45 oci_json_export_20191231130255_us-ashburn-1.zip
-[oracle@orasrv rjten]$ rm -f oci_json_export_20191231130255_*.zip
-[oracle@orasrv rjten]$ ls -l
+[oracle@orasrv oci360_out]$ rm -f oci_json_export_20191231130255_*.zip
+[oracle@orasrv oci360_out]$ ls -l
 total 124
 -rw-r--r--. 1 oracle oinstall 123250 Dec 31 14:54 oci_json_export_20191231130255.zip
 ```
@@ -139,9 +139,9 @@ total 124
 This step will upload all the files generated within the zip file above into the Obejct Storage Bucket, in order to be read by the ADB.
 
 ```
-[oracle@orasrv ~]$ cd /home/oracle/oci360_out/rjten
-[oracle@orasrv rjten]$ export OCI_UP_GZIP=1
-[oracle@orasrv rjten]$ /home/oracle/oci360/sh/oci_bucket_upload.sh oci360 oci_json_export_20191231130255.zip
+[oracle@orasrv ~]$ cd /home/oracle/oci360_out/
+[oracle@orasrv oci360_out]$ export OCI_UP_GZIP=1
+[oracle@orasrv oci360_out]$ /home/oracle/oci360/sh/oci_bucket_upload.sh oci360 oci_json_export_20191231130255.zip
 Checking if bucket is accessible.
 Uploading ZIP files..
 Unzipping and gziping "oci_bv_boot-volume.json".
@@ -156,14 +156,14 @@ Unzipping and gziping "oci_compute_boot-volume-attachment.json".
 Finally call OCI360:
 
 ```
-[oracle@orasrv rjten]$ cd /home/oracle/oci360/
-[oracle@orasrv oci360]$ sqlplus rjten/xxx@oci360_medium
+[oracle@orasrv ~]$ cd /home/oracle/oci360/
+[oracle@orasrv oci360]$ sqlplus oci360/xxx@oci360_medium
 
 Connected to:
 Oracle Database 18c Enterprise Edition Release 18.0.0.0.0 - Production
 Version 18.4.0.0.0
 
-SQL> DEF moat369_pre_sw_output_fdr = '/home/oracle/oci360_out/rjten'
+SQL> DEF moat369_pre_sw_output_fdr = '/home/oracle/oci360_out/'
 SQL> DEF oci360_adb_cred = 'OCI360_CRED'
 SQL> DEF oci360_adb_uri  = 'https://objectstorage.us-ashburn-1.oraclecloud.com/n/xxx/b/oci360/o/'
 SQL> @oci360.sql
@@ -174,10 +174,10 @@ Please wait ...
 
 ...
 ...
-"End oci360. Output: /home/oracle/oci360_out/rjten/oci360_20200104_2042.zip"
+"End oci360. Output: /home/oracle/oci360_out/oci360_20200104_2042.zip"
 Disconnected from Oracle Database 18c Enterprise Edition Release 18.0.0.0.0 - Production
 Version 18.4.0.0.0
-[oracle@orasrv oci360_old]$
+[oracle@orasrv oci360]$
 ```
 
 __PS: For more information about __DEFINE__ variables that can change the script behaviour, check the [Control Variables](Control-Variables) page.__
