@@ -673,7 +673,7 @@ Let's start:
 
 ### 14.1. Create a Bucket and setup a user for ADB connection.
 
-Follow the steps on [Oracle ADB Page](Oracle-Autonomous-Database) to create a tenancy API user which will be used by your ADB.
+Follow the steps on [Oracle ADB Page](Oracle-Database-ADB) to create a tenancy API user which will be used by your ADB.
 After you follow the steps, keep a note of the following items:
 - User OCID
 - Tenancy OCID

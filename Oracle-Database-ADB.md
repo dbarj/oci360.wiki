@@ -193,7 +193,7 @@ $ oci iam user api-key upload \
 }
 ```
 
-That's it. Note down the information returned above as you will need it when creating your DBMS_CREDENTIAL.
+That's it. Note down the information returned above as you will need it when creating your **credential** with DBMS_CLOUD.CREATE_CREDENTIAL.
 
 ## Creating the ADB instance ##
 

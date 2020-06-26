@@ -45,7 +45,7 @@ SQL> exit
 
 Now connect to your Autonomous Database Instance with the created user and create a credential to access the bucket.
 
-__PS: For more information about this bucket requirement, check the [Oracle ADB](Oracle-Autonomous-Database) page.__
+__PS: For more information about this bucket requirement, check the [Oracle ADB Page](Oracle-Database-ADB) page.__
 
 ```
 [oracle@orasrv ~]$ sqlplus oci360/xxx@oci360_medium
