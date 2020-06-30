@@ -510,15 +510,14 @@ Now test it:
 [OCI360]$ . ~/oci360_tool/scripts/oci360.cfg
 [OCI360]$ sqlplus ${v_conn}
 
-SQL*Plus: Release 18.0.0.0.0 - Production on Wed Sep 11 12:55:02 2019
-Version 18.4.0.0.0
+SQL*Plus: Release 19.0.0.0.0 - Production on Tue Jun 30 12:48:55 2020
+Version 19.3.0.0.0
 
-Copyright (c) 1982, 2018, Oracle.  All rights reserved.
-
+Copyright (c) 1982, 2019, Oracle.  All rights reserved.
 
 Connected to:
-Oracle Database 18c Express Edition Release 18.0.0.0.0 - Production
-Version 18.4.0.0.0
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.5.0.0.0
 
 SQL>
 ```
@@ -547,7 +546,7 @@ SQLNET.WALLET_OVERRIDE = TRUE
 EOF
 ```
 
-As you can see above, oci360adb_medium is the TNS alias we will use. Set the connection string for your oci360atp as sys in oci360.cfg file:
+As you can see above, oci360adb_medium is the TNS alias we will use. Set the connection string for your oci360adb in oci360.cfg file:
 
 ```sh
 [OCI360]$ echo "v_conn='/@oci360adb_medium'" > ~/oci360_tool/scripts/oci360.cfg
@@ -560,15 +559,14 @@ Now test it:
 [OCI360]$ . ~/oci360_tool/scripts/oci360.cfg
 [OCI360]$ sqlplus ${v_conn}
 
-SQL*Plus: Release 18.0.0.0.0 - Production on Wed Sep 11 12:55:02 2019
-Version 18.4.0.0.0
+SQL*Plus: Release 19.0.0.0.0 - Production on Tue Jun 30 12:48:55 2020
+Version 19.3.0.0.0
 
-Copyright (c) 1982, 2018, Oracle.  All rights reserved.
-
+Copyright (c) 1982, 2019, Oracle.  All rights reserved.
 
 Connected to:
-Oracle Database 18c Express Edition Release 18.0.0.0.0 - Production
-Version 18.4.0.0.0
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.5.0.0.0
 
 SQL>
 ```
@@ -709,7 +707,7 @@ PL/SQL procedure successfully completed.
 ### 14.3. Test the access to the bucket.
 
 ```sh
-[OCI360]$ sqlplus oci360/xxx@oci360adb_medium
+[OCI360]$ sqlplus /nolog
 SQL> conn oci360/xxx@oci360adb_medium
 Connected.
 SQL> SELECT * from 
