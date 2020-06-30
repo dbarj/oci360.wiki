@@ -1,3 +1,5 @@
+This document will show how to execute OCI360 once for you tenancy, using an Autonomous Database as the supporting DB. If you want to deploy the tool to automatically create a report every N minutes, please refer to the [Automate OCI360](Automate-OCI360-ADB) page.
+
 ### 1 - DOWNLOAD LATEST VERSION OF OCI360
 
 Download and unzip the oci360 master repo into your computer:
@@ -134,7 +136,13 @@ total 124
 -rw-r--r--. 1 oracle oinstall 123250 Dec 31 14:54 oci_json_export_20191231130255.zip
 ```
 
-### 5 - UPLOAD THE ZIP FILE INTO THE OCI BUCKET
+### 5 - OPTIONAL (USAGE AND AUDIT INFO)
+
+If you want to add Usage and/or Audit info from your tenancy into OCI360, before going to the final phase, please follow the steps:
+- [Audit Info](Optional-Audit-Info)
+- [Usage and Cost Info](Optional-Usage-and-Cost-Info)
+
+### 6 - UPLOAD THE ZIP FILE INTO THE OCI BUCKET
 
 This step will upload all the files generated within the zip file above into the Obejct Storage Bucket, in order to be read by the ADB.
 
@@ -151,7 +159,24 @@ Unzipping and gziping "oci_compute_boot-volume-attachment.json".
 ...
 ```
 
-### 6 - RUN OCI360
+Andi if you also executed the optional "Cost and Usage" step:
+
+```
+[oracle@orasrv ~]$ cd /home/oracle/oci360_out/
+[oracle@orasrv oci360_out]$ export OCI_UP_GZIP=1
+[oracle@orasrv oci360_out]$ /home/oracle/oci360/sh/oci_bucket_upload.sh oci360 oci_csv_usage_20200630030208.zip
+Checking if bucket is accessible.
+Uploading ZIP files..
+Unzipping "reports_cost-csv_0001000000025575.csv.gz".
+Archive:  /home/oracle/oci360_out/oci_csv_usage_20200630030208.zip
+ extracting: /tmp/.oci/tmp.uc3DAqrSi2/reports_cost-csv_0001000000025575.csv.gz
+Unzipping "reports_cost-csv_0001000000026343.csv.gz".
+Archive:  /home/oracle/oci360_out/oci_csv_usage_20200630030208.zip
+ extracting: /tmp/.oci/tmp.uc3DAqrSi2/reports_cost-csv_0001000000026343.csv.gz
+...
+```
+
+### 7 - RUN OCI360
 
 Finally call OCI360:
 
@@ -182,7 +207,7 @@ Version 18.4.0.0.0
 
 __PS: For more information about __DEFINE__ variables that can change the script behaviour, check the [Control Variables](Control-Variables) page.__
 
-### 6 - DOWNLOAD, UNZIP AND OPEN THE OCI360 OUTPUT FILE
+### 8 - DOWNLOAD, UNZIP AND OPEN THE OCI360 OUTPUT FILE
 
 - Download and Unzip output oci360_YYYYMMDD_HH24MI.zip into a directory on your PC
 - Review main html file 00001_oci360_index.html

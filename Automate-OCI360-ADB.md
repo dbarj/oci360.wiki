@@ -646,10 +646,10 @@ This step is to finally deploy the OCI360 tool in your system. The OCI360 github
 [OCI360]$ mv ~/oci360_tool/oci360-master/ ~/oci360_tool/app/
 ```
 
-Copy the ~/oci360_tool/app/sh/oci360_run.sh to ~/oci360/scripts/oci360_run.sh
+Copy the ~/oci360_tool/app/sh/oci360_cron.sh to ~/oci360/scripts/oci360_run.sh
 
 ```sh
-[OCI360]$ cp ~/oci360_tool/app/sh/oci360_run.sh  ~/oci360_tool/scripts/oci360_run.sh 
+[OCI360]$ cp ~/oci360_tool/app/sh/oci360_cron.sh  ~/oci360_tool/scripts/oci360_run.sh 
 ```
 
 If you check the oci360_run.sh contents, you will note some "v_retention_*" variables:
