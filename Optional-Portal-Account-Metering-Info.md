@@ -42,7 +42,7 @@ __PS 2: If the export is taking too much time, try reducing the time frame (3rd 
 
 In this step you will consolidate your tenancy export zip with the billing export zip and create a single file.
 
-The merger shell-script will concatenate all of them into a single zip
+The steps below will concatenate all of them into a single zip
 
 ```
 [oracle@orasrv ~]$ cd /home/oracle/oci360_out/

@@ -1,4 +1,6 @@
-Optional step: Adding audit info in OCI360.
+# Optional step: Adding audit info in OCI360.
+
+OCI360 has also a full audit report. In order to enable it, you need some extra steps as audit info can take a lot of time and you may also define the time frame you want to collect.
 
 ### 1 - GENERATE AUDIT EXPORT
 
@@ -52,7 +54,7 @@ total 124
 
 In this step you will consolidate your tenancy export zip with the audit export zip and create a single file.
 
-The merger shell-script will concatenate all of them into a single zip
+The steps below will concatenate all of them into a single zip
 
 ```
 [oracle@orasrv ~]$ cd /home/oracle/oci360_out/

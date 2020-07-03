@@ -1,4 +1,6 @@
-Optional step: Adding usage and costs info in OCI360.
+# Optional step: Adding usage and costs info in OCI360.
+
+OCI360 has also a full cost & usage report. In order to enable it, you need some extra steps as usage info can take a lot of time and you may also define the time frame you want to collect.
 
 ### 1 - GENERATE USAGE EXPORT
 
