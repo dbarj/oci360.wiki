@@ -141,6 +141,7 @@ total 124
 If you want to add Usage and/or Audit info from your tenancy into OCI360, before going to the final phase, please follow the steps:
 - [Audit Info](Optional-Audit-Info)
 - [Usage and Cost Info](Optional-Usage-and-Cost-Info)
+- [Portal Account Metering Info](Optional-Portal-Account-Metering-Info)
 
 ### 6 - UPLOAD THE ZIP FILE INTO THE OCI BUCKET
 
