@@ -1,4 +1,4 @@
-OCI360 works over Oracle Autonomous Database (even the Always Free option). This section will show how to install and deploy the ADB for OCI360.
+OCI360 works over Oracle Autonomous Database (even the Always Free option). This section will show how to prepare the ADB for OCI360.
 
 ## Creating a Object Storage Bucket ##
 

@@ -1,4 +1,4 @@
-OCI360 works over Oracle Database 18c XE. This section will show how to install and deploy an 18c XE for OCI360.
+OCI360 works over Oracle Database 18c XE. This section will show how to prepare an 18c XE for OCI360.
 
 ## Preparing the DB server ##
 
