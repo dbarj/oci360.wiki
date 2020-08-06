@@ -325,7 +325,7 @@ SQL> conn sys/oracle@localhost:1521/xepdb1 as sysdba
 Connected.
 SQL> create user OCI360 identified by "xxx";
 User created.
-SQL> alter user OCI360 default tablespace USER quota unlimited on USER;
+SQL> alter user OCI360 default tablespace USERS quota unlimited on USERS;
 User altered.
 SQL> grant CREATE SESSION, ALTER SESSION, CREATE SEQUENCE, CREATE TABLE, CREATE VIEW to OCI360;
 Grant succeeded.
