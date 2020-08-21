@@ -458,7 +458,7 @@ SQL> alter database open;
 Add to the oci360 account the ORACLE_HOME and PATH info on its profile.
 
 ```sh
-[ROOT]# su – oci360
+[ROOT]# su - oci360
 [OCI360]$ echo 'export ORACLE_HOME=/opt/oracle/product/18c/dbhomeXE' >> ~/.bash_profile
 [OCI360]$ echo 'export PATH=$PATH:$ORACLE_HOME/bin:$ORACLE_HOME/OPatch' >> ~/.bash_profile
 [OCI360]$ echo 'export ORACLE_SID=XE' >> ~/.bash_profile
@@ -505,7 +505,7 @@ Saving to: ‘install.sh’
 [OCI360]$ bash install.sh --accept-all-defaults --exec-dir ~/oracle-cli/bin/ --install-dir ~/oracle-cli/lib/
 Downloading Oracle Cloud Infrastructure CLI install script from https://raw.githubusercontent.com/oracle/oci-cli/v2.5.15/scripts/install/install.py to /tmp/oci_cli_install_tmp_oHpp.
 -- Installation successful.
--- Run the CLI with /home/oracle/oracle-cli/bin/oci –help
+-- Run the CLI with /home/oracle/oracle-cli/bin/oci -help
 ...
 [OCI360]$ /home/oracle/oracle-cli/bin/oci -v
 2.6.4
@@ -615,7 +615,7 @@ Redirecting to /bin/systemctl restart httpd.service
 OCI360 tool will run under oci360 account. Create the required folders:
 
 ```sh
-[ROOT]# sudo su – oci360
+[ROOT]# sudo su - oci360
 [OCI360]$ mkdir ~/oci360_tool/
 [OCI360]$ mkdir ~/oci360_tool/{log,app,out,exp,scripts}
 ```
@@ -799,6 +799,7 @@ This step is to finally deploy the OCI360 tool in your system. The OCI360 github
 [OCI360]$ rm -rf ~/oci360_tool/app/
 [OCI360]$ wget -nv -O oci360.zip https://github.com/dbarj/oci360/archive/master.zip
 2020-06-25 13:41:25 URL:https://codeload.github.com/dbarj/oci360/zip/master [812224] -> "oci360.zip" [1]
+[OCI360]$ unzip oci360.zip
 [OCI360]$ mv ~/oci360_tool/oci360-master/ ~/oci360_tool/app/
 ```
 
@@ -827,7 +828,7 @@ Before running it for the first time, create an auto-execution entry in you cron
 ```sh
 [OCI360]$ crontab -l > mycron
 no crontab for oci360
-[OCI360]$ echo '00 */6 * * * /usr/bin/sh /u01/oci360/oci360/scripts/oci360_run.sh' >> mycron
+[OCI360]$ echo '00 */6 * * * /usr/bin/sh /u01/oci360/oci360_tool/scripts/oci360_run.sh' >> mycron
 [OCI360]$ crontab mycron
 [OCI360]$ rm -f mycron
 ```
