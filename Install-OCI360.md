@@ -117,7 +117,7 @@ Umount and mount to test:
 Connect as ROOT and run:
 
 ```sh
-[ROOT]# bash -c "$(curl -L https://raw.githubusercontent.com/dbarj/oci360/v20.07/container/setup_docker.sh)"
+[ROOT]# bash -c "$(curl -L https://raw.githubusercontent.com/dbarj/oci360/master/container/setup_docker.sh)"
 ```
 
 ## 3. Setup oci-cli
@@ -146,7 +146,7 @@ That's all you need to set in your compute side. Now you need to tell your tenan
 Now, connect on OCI web-console with a admin account. Open the Cloud Shell and run:
 
 ```sh
-[ROOT]# bash -c "$(curl -L https://raw.githubusercontent.com/dbarj/oci360/v20.07/container/oci360_oci_cli_access.sh)"
+[ROOT]# bash -c "$(curl -L https://raw.githubusercontent.com/dbarj/oci360/master/container/oci360_oci_cli_access.sh)"
 ```
 
 This script will automatically create the following rules for you:
