@@ -198,7 +198,9 @@ Let's do a trial run. We will simple run the crontab line in nohup mode:
 [OCI360]$ tail -f /u01/oci360_tool/log/run.*.log
 ```
 
-After it completes, now you can test the output accessing your server at: [https://YOURSERVER/oci360/](https://YOURSERVER/oci360/)
+After it completes, now you can test the output accessing your server at: [https://YOURSERVER/oci360/](https://YOURSERVER/oci360/).
+
+Note you will need to add an ingress rule to this compute instance on port 443 in order to access the OCI360 report.
 
 The output will also be in a zip format and available at /u01/oci360_tool/out/processed/
 
