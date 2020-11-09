@@ -38,7 +38,7 @@ SQL> grant SELECT on SYS.V_$SYSTEM_PARAMETER2 to OCI360;
 SQL> grant EXECUTE on SYS.DBMS_LOCK to OCI360;
 SQL> grant EXECUTE on SYS.UTL_FILE to OCI360;
 SQL> create directory OCI360DIR_RJTEN as '/home/oracle/oci360_out/';
-SQL> grant READ,WRITE on directory OCI360DIR_RJTEN to OCI360;
+SQL> grant READ,WRITE,EXECUTE on directory OCI360DIR_RJTEN to OCI360;
 
 SQL> exit
 ```

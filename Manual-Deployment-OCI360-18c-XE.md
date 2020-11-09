@@ -357,7 +357,7 @@ SQL> grant EXECUTE on SYS.UTL_FILE to OCI360;
 Grant succeeded.
 SQL> create directory OCI360_DIR as '/u01/oci360/oci360_tool/out/';
 Directory created.
-SQL> grant READ, WRITE on directory OCI360_DIR to OCI360;
+SQL> grant READ, WRITE, EXECUTE on directory OCI360_DIR to OCI360;
 Grant succeeded.
 ```
 

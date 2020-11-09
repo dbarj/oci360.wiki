@@ -41,10 +41,10 @@ _PS: SYS.UTL_FILE is required to read/write the JSON files from directories and 
 
 When running on a local database, the tool will read the JSON files from the directory where the OCI360 output is located.
 
-So you can either previously CREATE the directory and give the account READ/WRITE privileges OR give the account CREATE/DROP ANY DIRECTORY (folders will be dynamically created during execution).
+So you can either previously CREATE the directory and give the account READ/WRITE/EXECUTE privileges OR give the account CREATE/DROP ANY DIRECTORY (folders will be dynamically created during execution).
 
 - CREATE DIRECTORY ZZZ AS '/.../';
-- GRANT READ, WRITE ON DIRECTORY ZZZ TO XXX;
+- GRANT READ, WRITE, EXECUTE ON DIRECTORY ZZZ TO XXX;
 
 OR
 
