@@ -3,10 +3,10 @@
 This page will give you a walk-through of how to Deploy the OCI360 using Docker on a Compute Instance in your tenancy that will create a new report every X minutes and make it available via web server. This is the easiest and the recommended way to go.
 
 If for some reason you don't want to use docker and want to go through all the manual steps, please refer to:
-- [Automate OCI360](Manual-Deployment-OCI360-ADB)
-- [Automate OCI360](Manual-Deployment-OCI360-18c-XE)
+- [Manual Deployment of OCI360 on 18c XE](Manual-Deployment-OCI360-18c-XE)
+- [Manual Deployment of OCI360 on ADB](Manual-Deployment-OCI360-ADB)
 
-Index:
+Page Index:
 
 - [Introduction](#introduction)
 - [Pre-requisites](#pre-requisites)
