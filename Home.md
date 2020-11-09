@@ -41,7 +41,7 @@ Finally, the tool will pull the data from the Oracle database to generate tables
 
 ## How to run OCI360?
 
-Check the [Execution Steps](Execution-Steps) page.
+Check the [Installing OCI360](Install-OCI360) page.
 
 ## Output results
 
