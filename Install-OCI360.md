@@ -6,6 +6,8 @@ If for some reason you don't want to use docker and want to go through all the m
 - [Automate OCI360](Manual-Deployment-OCI360-ADB)
 - [Automate OCI360](Manual-Deployment-OCI360-18c-XE)
 
+Index:
+
 - [Introduction](#introduction)
 - [Pre-requisites](#pre-requisites)
 - [Installation Steps](#installation-steps)
