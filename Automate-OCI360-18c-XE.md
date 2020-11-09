@@ -857,7 +857,7 @@ The output will also be in a zip format and available at ~/oci360_tool/out/proce
 
 ## 16. Add usage info in OCI360:
 
-To add usage info in OCI360, the created account used by your oci-cli must also be granted privileges to access tenancy usage info. For more details about giving that privilege, check: [https://docs.cloud.oracle.com/en-us/iaas/Content/Billing/Tasks/accessingusagereports.htm](https://docs.cloud.oracle.com/en-us/iaas/Content/Billing/Tasks/accessingusagereports.htm)
+To add usage info in OCI360, the created account used by your oci-cli must also be granted privileges to access tenancy usage info. For more details about giving that privilege, check: [https://docs.cloud.oracle.com/en-us/iaas/Content/Billing/Tasks/accessingusagereports.htm](https://docs.cloud.oracle.com/en-us/iaas/Content/Billing/Tasks/accessingusagereports.htm) and [https://docs.cloud.oracle.com/en-us/iaas/Content/GSG/Concepts/costs.htm](https://docs.cloud.oracle.com/en-us/iaas/Content/GSG/Concepts/costs.htm).
 
 
 ## 17. Add billing info in OCI360:
