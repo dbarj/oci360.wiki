@@ -1,4 +1,4 @@
-This document will show how to execute OCI360 once for you tenancy, using an Autonomous Database as the supporting DB. If you want to deploy the tool to automatically create a report every N minutes, please refer to the [Automate OCI360](Automate-OCI360-ADB) page.
+This document will show how to execute OCI360 once for you tenancy, using an Autonomous Database as the supporting DB. If you want to deploy the tool to automatically create a report every N minutes, please refer to the [Installing OCI360 Tool](Install-OCI360) page.
 
 ### 1 - DOWNLOAD LATEST VERSION OF OCI360
 

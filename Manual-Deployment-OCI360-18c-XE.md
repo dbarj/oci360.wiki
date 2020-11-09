@@ -1,15 +1,17 @@
 # Introduction
 
-This page will give you a walk-through of how to Deploy the OCI360 on a Compute Instance in your tenancy that will create a new report every X minutes and make it available via web server. The next steps are applicable only if you are planning the OCI360 tool with a Autonomous Oracle Database. For running it with a local 18c XE, please check the other topic.
+This page will give you a walk-through of how to Deploy the OCI360 on a Compute Instance in your tenancy that will create a new report every X minutes and make it available via web server. The next steps are applicable only if you are planning the OCI360 tool with a local Oracle Database 18c XE. For using it with Oracle Autonomous DB, please check the other topic.
+
+Note that recommended and easier way to go is using docker: [Installing OCI360 Tool](Install-OCI360).
 
 - [Introduction](#introduction)
 - [Pre-requisites](#pre-requisites)
 - [Installation Steps](#installation-steps)
   - [1. Mount the Attached Block Volume Disk in the new compute](#1-mount-the-attached-block-volume-disk-in-the-new-compute)
   - [2. Create the OS user for OCI360 tool](#2-create-the-os-user-for-oci360-tool)
-  - [3. Install the Oracle Database Client](#3-install-the-oracle-database-client)
-  - [4. Move the Wallet to the compute and test the connection](#4-move-the-wallet-to-the-compute-and-test-the-connection)
-  - [5. Create a schema for the OCI360 objects](#5-create-a-schema-for-the-oci360-objects)
+  - [3. Install the Oracle Database Server](#3-install-the-oracle-database-server)
+  - [4. Configure the Oracle Database](#4-configure-the-oracle-database)
+  - [5. Take a full backup of the database](#5-take-a-full-backup-of-the-database)
   - [6. Configure oci360 OS profile](#6-configure-oci360-os-profile)
   - [7. Install oci-cli](#7-install-oci-cli)
   - [8. Install jq (json query)](#8-install-jq-json-query)
@@ -22,17 +24,11 @@ This page will give you a walk-through of how to Deploy the OCI360 on a Compute 
     - [12.1 Instance_principal method](#121-instance_principal-method)
     - [12.1 API Key method](#121-api-key-method)
   - [13. Deploy OCI360 files in their folders](#13-deploy-oci360-files-in-their-folders)
-  - [14. OCI360 Autonomous DB <> Bucket configuration.](#14-oci360-autonomous-db--bucket-configuration)
-    - [14.1. Create a Bucket and setup a user for ADB connection.](#141-create-a-bucket-and-setup-a-user-for-adb-connection)
-    - [14.2. Setup the DBMS_CREDENTIAL.](#142-setup-the-dbms_credential)
-    - [14.3. Test the access to the bucket.](#143-test-the-access-to-the-bucket)
-    - [14.4. Add the Credential name and the Bucket info into oci360.cfg.](#144-add-the-credential-name-and-the-bucket-info-into-oci360cfg)
-    - [14.5. Give permissions to oci-cli to access and upload files in the Bucket.](#145-give-permissions-to-oci-cli-to-access-and-upload-files-in-the-bucket)
-  - [15. Enable oci360 auto-execution](#15-enable-oci360-auto-execution)
-  - [16. Run OCI360 manually and check logs](#16-run-oci360-manually-and-check-logs)
+  - [14. Enable oci360 auto-execution](#14-enable-oci360-auto-execution)
+  - [15. Run OCI360 manually and check logs](#15-run-oci360-manually-and-check-logs)
 - [Optional Steps](#optional-steps)
-  - [17. Add usage info in OCI360:](#17-add-usage-info-in-oci360)
-  - [18. Add billing info in OCI360:](#18-add-billing-info-in-oci360)
+  - [16. Add usage info in OCI360:](#16-add-usage-info-in-oci360)
+  - [17. Add billing info in OCI360:](#17-add-billing-info-in-oci360)
 
 
 # Pre-requisites
@@ -42,8 +38,8 @@ Deploy a new server with the following specifications in OCI:
 - Oracle Linux 7.6 or higher
 - Minimal Shape. VM.Standard.E2.1 - 1 Core OCPU, 8 GB Memory
 - Root Disk = 50GB
-- Attached Block Volume Disk = 50GB
-  - This space will be used by OCI360 output.
+- Attached Block Volume Disk = 100GB
+  - This space will be used by OCI360 output and Oracle Database 18c XE.
 - Public IP is not recommended
 
 For security reasons, it's recommended to:
@@ -62,7 +58,7 @@ You can check it with lsblk command:
 ```sh
 [ROOT]# lsblk
 NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINT
-sdb      8:16   0   50G  0 disk
+sdb      8:16   0  100G  0 disk
 sda      8:0    0 46.6G  0 disk
 ├─sda2   8:2    0    8G  0 part [SWAP]
 ├─sda3   8:3    0 38.4G  0 part /
@@ -76,40 +72,40 @@ Now let's create a lvm volume to manage and format it.
 ```sh
 [ROOT]# pvcreate /dev/sdb
   Physical volume "/dev/sdb" successfully created.
-[ROOT]# vgcreate vg_oci360 /dev/sdb
-  Volume group "vg_oci360" successfully created
-[ROOT]# lvcreate -n lv_oci360 -l 100%FREE vg_oci360
-  Logical volume "lv_oci360" created.
-[ROOT]# mkfs.xfs /dev/vg_oci360/lv_oci360
-meta-data=/dev/vg_oci360/lv_oci360  isize=256    agcount=4, agsize=3276544 blks
-         =                          sectsz=4096  attr=2, projid32bit=1
-         =                          crc=0        finobt=0, sparse=0, rmapbt=0, reflink=0
-data     =                          bsize=4096   blocks=13106176, imaxpct=25
-         =                          sunit=0      swidth=0 blks
-naming   =version 2                 bsize=4096   ascii-ci=0 ftype=1
-log      =internal log              bsize=4096   blocks=6399, version=2
-         =                          sectsz=4096  sunit=1 blks, lazy-count=1
-realtime =none                      extsz=4096   blocks=0, rtextents=0 
+[ROOT]# vgcreate vg_ora /dev/sdb
+  Volume group "vg_ora" successfully created
+[ROOT]# lvcreate -n lv_ora -l 100%FREE vg_ora
+  Logical volume "lv_ora" created.
+[ROOT]# mkfs.xfs /dev/vg_ora/lv_ora
+meta-data=/dev/vg_ora/lv_ora     isize=256    agcount=4, agsize=3276544 blks
+         =                       sectsz=4096  attr=2, projid32bit=1
+         =                       crc=0        finobt=0, sparse=0, rmapbt=0, reflink=0
+data     =                       bsize=4096   blocks=13106176, imaxpct=25
+         =                       sunit=0      swidth=0 blks
+naming   =version 2              bsize=4096   ascii-ci=0 ftype=1
+log      =internal log           bsize=4096   blocks=6399, version=2
+         =                       sectsz=4096  sunit=1 blks, lazy-count=1
+realtime =none                   extsz=4096   blocks=0, rtextents=0 
 ```
 
 Time to mount the disk:
 
 ```sh
 [ROOT]# mkdir /u01
-[ROOT]# mount /dev/vg_oci360/lv_oci360 /u01
+[ROOT]# mount /dev/vg_ora/lv_ora /u01
 ```
 
 Get the UUID and add the volume to fstab for auto-mount on boot.
 
 ```sh
-[ROOT]# blkid /dev/vg_oci360/lv_oci360
-/dev/vg_oci360/lv_oci360: UUID="4b3ef26a-1480-4052-942b-66100cbb4eb1" TYPE="xfs" 
+[ROOT]# blkid /dev/vg_ora/lv_ora
+/dev/vg_ora/lv_ora: UUID="4b3ef26a-1480-4052-942b-66100cbb4eb1" TYPE="xfs" 
 ```
 
 Now add to fstab:
 
 ```sh
-[ROOT]# echo "UUID=$(blkid -s UUID -o value /dev/vg_oci360/lv_oci360) /u01 xfs defaults,_netdev,_netdev 0 0" >> /etc/fstab
+[ROOT]# echo "UUID=$(blkid -s UUID -o value /dev/vg_ora/lv_ora) /u01 xfs defaults,_netdev,_netdev 0 0" >> /etc/fstab
 ```
 
 Umount and mount to test:
@@ -132,151 +128,206 @@ dr-xr-xr-x. 18 root   root  4096 May 20 15:15 ..
 drwx------.  2 oci360 users   62 May 20 15:31 oci360
 ```
 
-## 3. Install the Oracle Database Client
+## 3. Install the Oracle Database Server
 
 First, you have to install the oracle-database-preinstall yum package to deploy all the pre-requirements:
 
 ```sh
-[ROOT]# yum -y install oracle-database-preinstall-19c.x86_64
+[ROOT]# yum -y install oracle-database-preinstall-18c.x86_64
 Loaded plugins: langpacks, ulninfo
 Resolving Dependencies
 ...
 Complete!
 ```
 
-Next, download Oracle Database 19c Client for Linux x86-64 from https://www.oracle.com/database/technologies/oracle19c-linux-downloads.html
-Download the LINUX.X64_193000_client_home.zip (or higher version).
+Next, download Oracle 18c XE from [https://www.oracle.com/technetwork/database/database-technologies/express-edition/downloads/index.html](https://www.oracle.com/technetwork/database/database-technologies/express-edition/downloads/index.html)
 
 You can download it straight to the server using wget, if you get the download link after the download starts on your browser.
 
 The URL below is just an example. **Don't use it or it will fail**. You will need to get a new one using the steps above.
 
 ```sh
-[ROOT]# sudo su - oracle
-[ORACLE]$ wget -nv -O LINUX.X64_193000_client_home.zip https://download.oracle.com/otn/linux/oracle19c/190000/LINUX.X64_193000_client_home.zip?AuthParam=1589990453_4e78418598132ea5735403c777dce385
-Saving to: ‘LINUX.X64_193000_client_home.zip’
+[ROOT]# wget -nv -O oracle-database-xe-18c-1.0-1.x86_64.rpm https://download.oracle.com/otn/linux/oracle18c/xe/oracle-database-xe-18c-1.0-1.x86_64.rpm?AuthParam=1568145465_8abb32d0dbc510735e9ecaa5e95064c2
+Saving to: ‘oracle-database-xe-18c-1.0-1.x86_64.rpm’
 ```
 
 For security reasons, check if the file checksum is correct:
 
-**df3ef12bc19d03cb3331ccdf3490ec361b6ed5d243da32df583f02f0774e2315**
-
-Now you can safely install the Oracle 19c Client ZIP.
-
-Create the directory for the ORACLE_HOME and unzip it.
+**308c044444342b9a3a8d332c68b12c540edf933dc8162d8eda3225e662433f1b**
 
 ```sh
-[ROOT]# mkdir -p /u01/oracle/database/product/19c
-[ROOT]# chown -R oracle: /u01/oracle/
-[ORACLE]$ unzip -q -d /u01/oracle/database/product/19c LINUX.X64_193000_client_home.zip
+[ROOT]# sha256sum oracle-database-xe-18c-1.0-1.x86_64.rpm
+308c044444342b9a3a8d332c68b12c540edf933dc8162d8eda3225e662433f1b  oracle-database-xe-18c-1.0-1.x86_64.rpm
 ```
 
-Change the response file with the correct values:
+Now you can safely install the Oracle 18c XE RPM:
 
 ```sh
-[ORACLE]$ vi /u01/oracle/product/19c/install/response/clientsetup.rsp
+[ROOT]# yum -y localinstall oracle-database-xe-18c-1.0-1.x86_64.rpm
+Loaded plugins: langpacks, ulninfo
+Examining oracle-database-xe-18c-1.0-1.x86_64.rpm: oracle-database-xe-18c-1.0-1.x86_64
+Marking oracle-database-xe-18c-1.0-1.x86_64.rpm to be installed
+Resolving Dependencies
+--> Running transaction check
+---> Package oracle-database-xe-18c.x86_64 0:1.0-1 will be installed
+--> Finished Dependency Resolution
+
+Dependencies Resolved
 ...
-UNIX_GROUP_NAME=oinstall
-INVENTORY_LOCATION=/u01/oracle/oraInventory
-ORACLE_BASE=/u01/oracle/database
 ```
 
-Install the Oracle Client:
+## 4. Configure the Oracle Database
+
+For OCI360, we will need an exclusive PDB for it. Oracle 18c XE edition installation will create a single PDB named **xepdb1** that we will use to store our OCI360.
+
+Now configure your new database:
 
 ```sh
-[ORACLE]$ /u01/oracle/database/product/19c/runInstaller \
--silent -waitForCompletion \
--responseFile /u01/oracle/database/product/19c/install/response/clientsetup.rsp
+[ROOT]# /etc/init.d/oracle-xe-18c configure
+Specify a password to be used for database accounts. Oracle recommends that the password entered should be at least 8 characters in length, contain at least 1 uppercase character, 1 lower case character and 1 digit [0-9]. Note that the same password will be used for SYS, SYSTEM and PDBADMIN accounts: <<< sys password
+Confirm the password: <<< sys password
+Configuring Oracle Listener.
+Listener configuration succeeded.
+Configuring Oracle Database XE.
+Enter SYS user password:
+********
+Enter SYSTEM user password:
+*****
+Enter PDBADMIN User Password:
+*******
+Prepare for db operation
+7% complete
+Copying database files
+29% complete
+Creating and starting Oracle instance
+30% complete
+31% complete
+34% complete
+38% complete
+41% complete
+43% complete
+Completing Database Creation
+47% complete
+50% complete
+Creating Pluggable Databases
+54% complete
+71% complete
+Executing Post Configuration Actions
+93% complete
+Running Custom Scripts
+100% complete
+Database creation complete. For details check the logfiles at:
+ /opt/oracle/cfgtoollogs/dbca/XE.
+Database Information:
+Global Database Name:XE
+System Identifier(SID):XE
+Look at the log file "/opt/oracle/cfgtoollogs/dbca/XE/XE.log" for further details.
 
-Launching Oracle Database Client Setup Wizard...
-
-The response file for this session can be found at:
- /u01/oracle/database/product/19c/install/response/client_2020-05-20_05-52-54PM.rsp
-
-You can find the log of this install session at:
- /tmp/InstallActions2020-05-20_05-52-54PM/installActions2020-05-20_05-52-54PM.log
-
-As a root user, execute the following script(s):
-	1. /u01/oracle/oraInventory/orainstRoot.sh
-
-Execute /u01/oracle/oraInventory/orainstRoot.sh on the following nodes:
-[oci360comp]
-
-
-Successfully Setup Software.
-Moved the install session logs to:
- /u01/oracle/oraInventory/logs/InstallActions2020-05-20_05-52-54PM
+Connect to Oracle Database using one of the connect strings:
+     Pluggable database: rj-oci360-259/XEPDB1
+     Multitenant container database: rj-oci360-259
+Use https://localhost:5500/em to access Oracle Enterprise Manager for Oracle Database XE
 ```
 
-Finally, run the orainstRoot.sh utility as root:
+Enable the service auto-start option:
 
 ```sh
-[ROOT]# /u01/oracle/oraInventory/orainstRoot.sh
-Changing permissions of /u01/oracle/oraInventory.
-Adding read,write permissions for group.
-Removing read,write,execute permissions for world.
+[ROOT]# systemctl enable oracle-xe-18c
+oracle-xe-18c.service is not a native service, redirecting to /sbin/chkconfig.
+Executing /sbin/chkconfig oracle-xe-18c on
+```
 
-Changing groupname of /u01/oracle/oraInventory to oinstall.
-The execution of the script is complete.
+Let's move the database to our new mounting point to to decrease space used in root. First, stop it and ensure there is no process running as oracle user.
+
+```sh
+[ROOT]# service oracle-xe-18c stop
+Shutting down Oracle Database instance XE.
+Oracle Database instance XE shut down.
+Stopping Oracle Net Listener.
+Oracle Net Listener stopped.
+
+[ROOT]# ps -fu oracle
+UID        PID  PPID  C STIME TTY          TIME CMD
+```
+
+Now move the oracle files to the new mounting point, create a symlink and startup the database again.
+
+```sh
+[ROOT]# mv /opt/oracle/ /u01/
+```
+
+Ensure the folder is moved before going to the next step!
+
+```sh
+[ROOT]# ln -s /u01/oracle/ /opt/oracle
+[ROOT]# service oracle-xe-18c start
+Starting Oracle Net Listener.
+Oracle Net Listener started.
+Starting Oracle Database instance XE.
+Oracle Database instance XE started.
+
+[ROOT]# ps -fu oracle | grep pmon
+oracle   16725     1  0 20:53 ?        00:00:00 xe_pmon_XE
 ```
 
 Add to the oracle account the default database info to allow fast connection.
 
 ```sh
 [ROOT]# su - oracle
-[ORACLE]$ echo 'export ORACLE_HOME=/u01/oracle/database/product/19c' >> ~/.bash_profile
+[ORACLE]$ echo 'export ORACLE_HOME=/opt/oracle/product/18c/dbhomeXE' >> ~/.bash_profile
 [ORACLE]$ echo 'export PATH=$PATH:$ORACLE_HOME/bin:$ORACLE_HOME/OPatch' >> ~/.bash_profile
+[ORACLE]$ echo 'export ORACLE_SID=XE' >> ~/.bash_profile
 [ORACLE]$ . ~/.bash_profile
 ```
 
-## 4. Move the Wallet to the compute and test the connection
-
-Download the Oracle Wallet from your ADB instance and move it to the target compute.
-
-If you haven't created the ADB for OCI360 yet (or you don't have any one available), follow the steps on this article to create a new one (can be the Always Free option): https://docs.cloud.oracle.com/en-us/iaas/Content/Database/Tasks/adbcreating.htm
-
-Once you scp the file to the target compute instance, unzip the contents on the $ORACLE_HOME/network/admin folder:
+Test connection:
 
 ```sh
-[ROOT]# su - oracle
-[ORACLE]$ unzip -d $ORACLE_HOME/network/admin/ Wallet_oci360.zip
-Archive:  Wallet_oci360.zip
-  inflating: /u01/oracle/database/product/19c/network/admin/README
-  inflating: /u01/oracle/database/product/19c/network/admin/cwallet.sso
-  inflating: /u01/oracle/database/product/19c/network/admin/tnsnames.ora
-  inflating: /u01/oracle/database/product/19c/network/admin/truststore.jks
-  inflating: /u01/oracle/database/product/19c/network/admin/ojdbc.properties
-replace /u01/oracle/database/product/19c/network/admin/sqlnet.ora? [y]es, [n]o, [A]ll, [N]one, [r]ename: A
-  inflating: /u01/oracle/database/product/19c/network/admin/sqlnet.ora
-  inflating: /u01/oracle/database/product/19c/network/admin/ewallet.p12
-  inflating: /u01/oracle/database/product/19c/network/admin/keystore.jks
-```
-
-Test the connection:
-
-```sql
 [ORACLE]$ sqlplus /nolog
-SQL> conn admin/xxx@oci360adb_medium
+SQL> conn sys/oracle@localhost:1521/xepdb1 as sysdba
 Connected.
-SQL> select 1 from dual;
+SQL> show pdbs
 
-	 1
-----------
-	 1
-
+    CON_ID                       CON_NAME  OPEN MODE RESTRICTED
+---------- ------------------------------ ---------- ----------
+         3                         XEPDB1 READ WRITE NO
+SQL>
 ```
 
-## 5. Create a schema for the OCI360 objects
-
-Create a schema in your ADB to handle the OCI360 objects:
+Enable Extended String for the pluggable database. This is required by OCI360.
 
 ```sql
 [ORACLE]$ sqlplus /nolog
-SQL> conn admin/xxx@oci360adb_medium
+SQL> conn sys/oracle@localhost:1521/xepdb1 as sysdba
+Connected.
+SQL> shutdown immediate;
+Pluggable Database closed.
+SQL> startup upgrade;
+Pluggable Database opened.
+SQL> alter system set MAX_STRING_SIZE='EXTENDED' scope=both;
+System altered.
+SQL> @?/rdbms/admin/utl32k.sql
+Session altered.
+...
+SQL> shutdown immediate;
+Pluggable Database closed.
+SQL> startup;
+Pluggable Database opened.
+SQL> @?/rdbms/admin/utlrp.sql
+Session altered.
+...
+SQL>
+```
+
+Create a schema to handle the OCI360 tables for your tenancy. To use the least privilege principle, just give the grants below instead of DBA:
+
+```sql
+[ORACLE]$ sqlplus /nolog
+SQL> conn sys/oracle@localhost:1521/xepdb1 as sysdba
 Connected.
 SQL> create user OCI360 identified by "xxx";
 User created.
-SQL> alter user OCI360 default tablespace DATA quota unlimited on DATA;
+SQL> alter user OCI360 default tablespace USERS quota unlimited on USERS;
 User altered.
 SQL> grant CREATE SESSION, ALTER SESSION, CREATE SEQUENCE, CREATE TABLE, CREATE VIEW to OCI360;
 Grant succeeded.
@@ -302,24 +353,106 @@ SQL> grant SELECT on SYS.V_$SYSTEM_PARAMETER2 to OCI360;
 Grant succeeded.
 SQL> grant EXECUTE on SYS.DBMS_LOCK to OCI360;
 Grant succeeded.
-SQL> grant EXECUTE on DBMS_CLOUD to OCI360;
+SQL> grant EXECUTE on SYS.UTL_FILE to OCI360;
 Grant succeeded.
-SQL> grant READ on directory DATA_PUMP_DIR to OCI360;
+SQL> create directory OCI360_DIR as '/u01/oci360/oci360_tool/out/';
+Directory created.
+SQL> grant READ, WRITE on directory OCI360_DIR to OCI360;
 Grant succeeded.
 ```
 
-Test the connection:
+## 5. Take a full backup of the database
+
+As this database will be running in no archivelog and may corrupt, it's advisable to take a full backup so it can be very fast provisioned if necessary.
+
+```sh
+[ORACLE]$ mkdir /u01/oracle/backup/
+[ORACLE]$ rman target /
+
+Recovery Manager: Release 18.0.0.0.0 - Production
+Version 18.4.0.0.0
+
+Copyright (c) 1982, 2018, Oracle and/or its affiliates.  All rights reserved.
+
+connected to target database: XE (DBID=2899764316)
+
+RMAN> CONFIGURE CONTROLFILE AUTOBACKUP FORMAT FOR DEVICE TYPE DISK TO '/u01/oracle/backup/%F';
+
+new RMAN configuration parameters:
+CONFIGURE CONTROLFILE AUTOBACKUP FORMAT FOR DEVICE TYPE DISK TO '/u01/oracle/backup/%F';
+new RMAN configuration parameters are successfully stored
+
+RMAN> CONFIGURE COMPRESSION ALGORITHM 'HIGH' AS OF RELEASE 'DEFAULT' OPTIMIZE FOR LOAD FALSE;
+
+new RMAN configuration parameters:
+CONFIGURE COMPRESSION ALGORITHM 'HIGH' AS OF RELEASE 'DEFAULT' OPTIMIZE FOR LOAD FALSE;
+new RMAN configuration parameters are successfully stored
+
+RMAN> shutdown immediate;
+
+database closed
+database dismounted
+Oracle instance shut down
+
+RMAN> startup mount;
+
+connected to target database (not started)
+Oracle instance started
+database mounted
+
+Total System Global Area    1610612704 bytes
+
+Fixed Size                     8896480 bytes
+Variable Size                520093696 bytes
+Database Buffers            1073741824 bytes
+Redo Buffers                   7880704 bytes
+
+RMAN> BACKUP AS COMPRESSED BACKUPSET
+FORMAT '/u01/oracle/backup/%d_D_%T_%u_s%s_p%p' FULL DATABASE
+CURRENT CONTROLFILE FORMAT '/u01/oracle/backup/%d_C_%T_%u'
+SPFILE FORMAT '/u01/oracle/backup/%d_S_%T_%u';
+
+Starting backup at 10-SEP-19
+...
+Finished backup at 10-SEP-19
+
+Starting Control File and SPFILE Autobackup at 10-SEP-19
+piece handle=/opt/oracle/product/18c/dbhomeXE/dbs/c-2899764316-20190910-00 comment=NONE
+Finished Control File and SPFILE Autobackup at 10-SEP-19
+
+RMAN> 
+```
+
+Checking the backup files and size:
+
+```sh
+[ORACLE]$ cd /u01/oracle/backup/
+[ORACLE]$ ls -lah *
+-rw-r-----. 1 oracle oinstall 1.1M Sep 10 21:32 XE_C_20190910_04ubekij
+-rw-r-----. 1 oracle oinstall 219M Sep 10 21:29 XE_D_20190910_01ubekaj_s1_p1
+-rw-r-----. 1 oracle oinstall 127M Sep 10 21:30 XE_D_20190910_02ubekeg_s2_p1
+-rw-r-----. 1 oracle oinstall 125M Sep 10 21:31 XE_D_20190910_03ubekgi_s3_p1
+-rw-r-----. 1 oracle oinstall 112K Sep 10 21:32 XE_S_20190910_05ubekil
+-rw-r-----. 1 oracle oinstall 1.1M Sep 10 21:32 c-2892044989-20190910-01
+[ORACLE]$ du -sh ./
+471M ./
+```
+
+Nice, the backup is now just using 471M and will allow a fast database redeployment if a recreation is required.
+
+Don't forget to put the database in open state again:
 
 ```sql
 [ORACLE]$ sqlplus /nolog
-SQL> conn oci360/xxx@oci360adb_medium
+SQL> conn / as sysdba
 Connected.
-SQL> select 1 from dual;
+SQL> show pdbs
 
-	 1
-----------
-	 1
-
+    CON_ID                       CON_NAME  OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2                       PDB$SEED    MOUNTED
+         3                         XEPDB1    MOUNTED
+SQL> alter database open;
 ```
 
 ## 6. Configure oci360 OS profile
@@ -328,8 +461,9 @@ Add to the oci360 account the ORACLE_HOME and PATH info on its profile.
 
 ```sh
 [ROOT]# su - oci360
-[OCI360]$ echo 'export ORACLE_HOME=/u01/oracle/database/product/19c' >> ~/.bash_profile
+[OCI360]$ echo 'export ORACLE_HOME=/opt/oracle/product/18c/dbhomeXE' >> ~/.bash_profile
 [OCI360]$ echo 'export PATH=$PATH:$ORACLE_HOME/bin:$ORACLE_HOME/OPatch' >> ~/.bash_profile
+[OCI360]$ echo 'export ORACLE_SID=XE' >> ~/.bash_profile
 [OCI360]$ . ~/.bash_profile
 ```
 
@@ -337,7 +471,7 @@ Test the connection:
 
 ```sql
 [OCI360]$ sqlplus /nolog
-SQL> conn oci360/xxx@oci360adb_medium
+SQL> conn oci360/xxx@localhost:1521/xepdb1
 Connected.
 SQL>
 ```
@@ -497,10 +631,10 @@ Now you need to create a file to store the credentials to connect on the DB inst
 
 ### 11.1 Store user/pass in text format
 
-Set the connection string for your ADB in oci360.cfg file:
+Set the connection string for your xepdb1 in oci360.cfg file:
 
 ```sh
-[OCI360]$ echo "v_conn='oci360/xxx@oci360adb_medium'" > ~/oci360_tool/scripts/oci360.cfg
+[OCI360]$ echo "v_conn='oci360/xxx@localhost:1521/xepdb1'" > ~/oci360_tool/scripts/oci360.cfg
 [OCI360]$ chmod 600 ~/oci360_tool/scripts/oci360.cfg
 ```
 
@@ -510,24 +644,40 @@ Now test it:
 [OCI360]$ . ~/oci360_tool/scripts/oci360.cfg
 [OCI360]$ sqlplus ${v_conn}
 
-SQL*Plus: Release 19.0.0.0.0 - Production on Tue Jun 30 12:48:55 2020
-Version 19.3.0.0.0
+SQL*Plus: Release 18.0.0.0.0 - Production on Wed Sep 11 12:55:02 2019
+Version 18.4.0.0.0
 
-Copyright (c) 1982, 2019, Oracle.  All rights reserved.
+Copyright (c) 1982, 2018, Oracle.  All rights reserved.
+
 
 Connected to:
-Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
-Version 19.5.0.0.0
+Oracle Database 18c Express Edition Release 18.0.0.0.0 - Production
+Version 18.4.0.0.0
 
 SQL>
 ```
 
 ### 11.2 Store user/pass in Wallet
 
-When running an Oracle ADB, the wallet file already exists on your $TNS_ADMIN directory. So, all you will need is to include a new credential into it:
+To store it in Oracle Wallet, you will first need to create the wallet file:
+
+First let's create the wallet to store the password:
 
 ```sh
-[ORACLE]$ mkstore -wrl $ORACLE_HOME/network/admin -createCredential oci360adb_medium oci360
+[OCI360]$ orapki wallet create -wallet ~/oci360_tool/scripts/ -auto_login_local
+Oracle PKI Tool Release 18.0.0.0.0 - Production
+Version 18.1.0.0.0
+Copyright (c) 2004, 2017, Oracle and/or its affiliates. All rights reserved.
+
+Enter password: <<< wallet password
+Enter password again: <<< wallet password
+Operation is successfully completed.
+```
+
+Now let's add the password to it:
+
+```sh
+[OCI360]$ mkstore -wrl ~/oci360_tool/scripts/ -createCredential oci360xe oci360
 Oracle Secret Store Tool Release 18.0.0.0.0 - Production
 Version 18.1.0.0.0
 Copyright (c) 2004, 2017, Oracle and/or its affiliates. All rights reserved.
@@ -538,18 +688,27 @@ Re-enter your secret/Password: <<< oci360 password
 Enter wallet password: <<< wallet password
 ```
 
-Add to you local sqlnet config the Wallet Override flag:
+As you can see above, oci360xe is our alias. Now we need to create a local tnsnames config for it:
 
 ```sh
-[ORACLE]$ cat << 'EOF' >> $ORACLE_HOME/network/admin/sqlnet.ora
+[OCI360]$ echo 'OCI360XE=(DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=localhost)(PORT=1521))(CONNECT_DATA=(SERVICE_NAME=xepdb1)))' > ~/oci360_tool/scripts/tnsnames.ora
+[OCI360]$ chmod 600 ~/oci360_tool/scripts/tnsnames.ora
+```
+
+Now let's create a local sqlnet config to point to our wallet (copy and paste all the lines from cat until EOF):
+
+```sh
+[OCI360]$ cat << 'EOF' > ~/oci360_tool/scripts/sqlnet.ora
+WALLET_LOCATION=(SOURCE=(METHOD=FILE)(METHOD_DATA=(DIRECTORY=/u01/oci360/oci360_tool/scripts)))
 SQLNET.WALLET_OVERRIDE = TRUE
 EOF
 ```
 
-As you can see above, oci360adb_medium is the TNS alias we will use. Set the connection string for your oci360adb in oci360.cfg file:
+Set the connection string for your xepdb1 in oci360.cfg file:
 
 ```sh
-[OCI360]$ echo "v_conn='/@oci360adb_medium'" > ~/oci360_tool/scripts/oci360.cfg
+[OCI360]$ echo "export TNS_ADMIN=$HOME/oci360/scripts" >> ~/oci360_tool/scripts/oci360.cfg
+[OCI360]$ echo "v_conn='/@oci360xe'" >> ~/oci360_tool/scripts/oci360.cfg
 [OCI360]$ chmod 600 ~/oci360_tool/scripts/oci360.cfg
 ```
 
@@ -559,14 +718,15 @@ Now test it:
 [OCI360]$ . ~/oci360_tool/scripts/oci360.cfg
 [OCI360]$ sqlplus ${v_conn}
 
-SQL*Plus: Release 19.0.0.0.0 - Production on Tue Jun 30 12:48:55 2020
-Version 19.3.0.0.0
+SQL*Plus: Release 18.0.0.0.0 - Production on Wed Sep 11 12:55:02 2019
+Version 18.4.0.0.0
 
-Copyright (c) 1982, 2019, Oracle.  All rights reserved.
+Copyright (c) 1982, 2018, Oracle.  All rights reserved.
+
 
 Connected to:
-Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
-Version 19.5.0.0.0
+Oracle Database 18c Express Edition Release 18.0.0.0.0 - Production
+Version 18.4.0.0.0
 
 SQL>
 ```
@@ -663,87 +823,7 @@ If you check the oci360_run.sh contents, you will note some "v_retention_*" vari
 
 The tool is deployed. Now all we need is to run it.
 
-## 14. OCI360 Autonomous DB <> Bucket configuration.
-
-When running OCI360 in ADB, the OCI Bucket will be your interface for reading the files.
-
-To do that, you will need to create a credential in the Oracle Database that allows read access to the bucket where you are going to store the uploaded JSON and CSV files for processing. In local 18c XE, this step is not necessary as the files are read using EXTERNAL DIRECTORIES.
-Let's start:
-
-### 14.1. Create a Bucket and setup a user for ADB connection.
-
-Follow the steps on [Oracle ADB Page](Oracle-Database-ADB) to create a tenancy API user which will be used by your ADB.
-After you follow the steps, keep a note of the following items:
-- User OCID
-- Tenancy OCID
-- User Private Key
-- Public Key Fingerprint
-- Bucket URI address
-
-### 14.2. Setup the DBMS_CREDENTIAL.
-
-Now that the user credential was created, next step is creating a Database Credential for the user created on the step [5](#5-create-a-schema-for-the-oci360-objects). The credential name is the only field you can choose a value. For all the others, copy from the step above.
-
-```sql
-SQL> conn oci360/xxx@oci360adb_medium
-Connected.
-SQL> BEGIN
-  DBMS_CLOUD.CREATE_CREDENTIAL (
-credential_name => 'OCI360_CRED',
-user_ocid       => 'ocid1.user.oc1..xxx',
-tenancy_ocid    => 'ocid1.tenancy.oc1..xxx',
-private_key     => '-----BEGIN RSA PRIVATE KEY-----
-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-...
-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx==
------END RSA PRIVATE KEY-----',
-fingerprint     => 'ba:a2:5d:10:e9:61:25:57:ab:85:8d:d6:2b:df:c3:80');
-END;
-/
-
-PL/SQL procedure successfully completed.
-```
-
-### 14.3. Test the access to the bucket.
-
-```sh
-[OCI360]$ sqlplus /nolog
-SQL> conn oci360/xxx@oci360adb_medium
-Connected.
-SQL> SELECT * from 
-table(DBMS_CLOUD.LIST_OBJECTS (
- credential_name      => 'OCI360_CRED',
- location_uri         => 'https://objectstorage.us-ashburn-1.oraclecloud.com/n/{your_namespace}/b/{your_bucket}/o/')
-);
-
-no rows selected
-
-```
-
-If you don't receive any error, this means the credential is working and your bucket is simply empty. Otherwise, check the ORA message and fix the problem.
-
-### 14.4. Add the Credential name and the Bucket info into oci360.cfg.
-
-You will also need to add the following variables to the oci360.cfg file of OCI360 (adapt with the correct values):
-
-```
-[OCI360]$ cat >> ~/oci360_tool/scripts/oci360.cfg << 'EOF'
-v_oci_bucket="oci360_bucket"
-v_oci360_opts="
-DEF oci360_adb_cred = 'OCI360_CRED'
-DEF oci360_adb_uri  = 'https://objectstorage.us-ashburn-1.oraclecloud.com/n/{your_namespace}/b/{your_bucket}/o/'
-"
-EOF
-```
-
-### 14.5. Give permissions to oci-cli to access and upload files in the Bucket.
-
-In step [12](#12-setup-oci-cli), where you've created an API credential to be used by oci-cli, you also need to give permissions to this credential to full access the bucket you've created for OCI360.
-Example, if using Instance Principal method:
-- allow dynamic-group OCI360_DG to manage objects in tenancy where target.bucket.name='oci360_bucket' 
-
-## 15. Enable oci360 auto-execution
+## 14. Enable oci360 auto-execution
 
 Before running it for the first time, create an auto-execution entry in you crontab. You may adjust how often it will execute (/6 = every 6 hours. /12 = every 12 hours):
 
@@ -762,7 +842,7 @@ Checking..
 00 */6 * * * /usr/bin/sh /u01/oci360/oci360/scripts/oci360_run.sh
 ```
 
-## 16. Run OCI360 manually and check logs
+## 15. Run OCI360 manually and check logs
 
 Let's do a trial run. We will simple run the crontab line in nohup mode:
 
@@ -777,12 +857,12 @@ The output will also be in a zip format and available at ~/oci360_tool/out/proce
 
 # Optional Steps
 
-## 17. Add usage info in OCI360:
+## 16. Add usage info in OCI360:
 
 To add usage info in OCI360, the created account used by your oci-cli must also be granted privileges to access tenancy usage info. For more details about giving that privilege, check: [https://docs.cloud.oracle.com/en-us/iaas/Content/Billing/Tasks/accessingusagereports.htm](https://docs.cloud.oracle.com/en-us/iaas/Content/Billing/Tasks/accessingusagereports.htm) and [https://docs.cloud.oracle.com/en-us/iaas/Content/GSG/Concepts/costs.htm](https://docs.cloud.oracle.com/en-us/iaas/Content/GSG/Concepts/costs.htm).
 
 
-## 18. Add billing info in OCI360:
+## 17. Add billing info in OCI360:
 
 OCI360 has also a full billing report. In order to enable it, you need some extra steps as billing info is taken with direct REST calls to your tenancy IDCS domain, not using oci-cli.
 
