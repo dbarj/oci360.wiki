@@ -6,7 +6,7 @@ If for some reason you don't want to use docker and want to go through all the m
 - [Manual Deployment of OCI360 on 18c XE](Manual-Deployment-OCI360-18c-XE)
 - [Manual Deployment of OCI360 on ADB](Manual-Deployment-OCI360-ADB)
 
-Page Index:
+Index:
 
 - [Introduction](#introduction)
 - [Pre-requisites](#pre-requisites)
@@ -167,7 +167,6 @@ More info at: [https://docs.cloud.oracle.com/iaas/Content/Identity/Tasks/managin
 Now test if oci-cli is working:
 
 ```sh
-[OCI360]$ export OCI_CLI_AUTH=instance_principal
 [OCI360]$ docker exec -it --user oci360 oci360-tool bash -c 'export OCI_CLI_AUTH=instance_principal; cd /tmp/; /u01/oci360_tool/app/sh/oci_json_export.sh Comp-Instances'
 {
   "data": [
@@ -183,7 +182,6 @@ After you configure the oci-cli properly with this account in configuration file
 Now test if oci-cli is working:
 
 ```sh
-[OCI360]$ export OCI_CLI_AUTH=instance_principal
 [OCI360]$ docker exec -it --user oci360 oci360-tool bash -c 'export OCI_CLI_AUTH=instance_principal; cd /tmp/; /u01/oci360_tool/app/sh/oci_json_export.sh Comp-Instances'
 {
   "data": [
