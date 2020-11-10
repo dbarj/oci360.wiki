@@ -120,6 +120,8 @@ Connect as ROOT and run:
 [ROOT]# bash -c "$(curl -L https://raw.githubusercontent.com/dbarj/oci360/master/container/setup_docker.sh)"
 ```
 
+This step will take about 30-40 minutes. It will download docker images for ol-slim, get Oracle 18cXE edition RPM, setup the database, config the OCI360 tool and finally deploy another container for the apache https access. You can monitor the steps opening another session and checking the OS processes.
+
 ## 3. Setup oci-cli
 
 Now it's time to setup your oci-cli utility so the export phase of oci360 can run without any issues. To do that, you have 2 options:
