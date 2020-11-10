@@ -182,7 +182,7 @@ After you configure the oci-cli properly with this account in configuration file
 Now test if oci-cli is working:
 
 ```sh
-[OCI360]$ docker exec -it --user oci360 oci360-tool bash -c 'export OCI_CLI_AUTH=instance_principal; cd /tmp/; /u01/oci360_tool/app/sh/oci_json_export.sh Comp-Instances'
+[OCI360]$ docker exec -it --user oci360 oci360-tool bash -c 'cd /tmp/; /u01/oci360_tool/app/sh/oci_json_export.sh Comp-Instances'
 {
   "data": [
 ...
@@ -249,6 +249,6 @@ EOF
 To test if it's working:
 
 ```sh
-[OCI360]$ source /u01/oci360_tool/scripts/oci360.cfg
-[OCI360]$ /u01/oci360_tool/app/sh/oci_json_billing.sh serviceEntitlements
+[OCI360]$ 
+[OCI360]$ docker exec -it --user oci360 oci360-tool bash -c 'cd /tmp/; source /u01/oci360_tool/scripts/oci360.cfg; /u01/oci360_tool/app/sh/oci_json_billing.sh serviceEntitlements'
 ```
