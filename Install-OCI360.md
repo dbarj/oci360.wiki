@@ -14,7 +14,7 @@ Index:
   - [1. Mount the Attached Block Volume Disk in the new compute](#1-mount-the-attached-block-volume-disk-in-the-new-compute)
   - [2. Run the OCI360 installation script](#2-run-the-oci360-installation-script)
   - [3. Setup oci-cli](#3-setup-oci-cli)
-    - [3.1 Instance_principal method](#31-instance_principal-method)
+    - [3.1 Instance_principal method (Recommended)](#31-instance_principal-method-recommended)
     - [3.2 API Key method](#32-api-key-method)
   - [4. Run OCI360 manually and check logs](#4-run-oci360-manually-and-check-logs)
   - [5. Enable oci360 auto-execution](#5-enable-oci360-auto-execution)
@@ -129,7 +129,7 @@ Now it's time to setup your oci-cli utility so the export phase of oci360 can ru
 - Make oci-cli authenticate to the API using instance_principal method (if this host in inside the OCI tenancy that you are reading from)
 - Create a read-only user in your OCI web console tenancy and authenticate through API Key.
 
-### 3.1 Instance_principal method
+### 3.1 Instance_principal method (Recommended)
 
 In instance_principal method, the oci-cli connect to the OCI internally and thus don't need to connect though the internet. Only to the Service Gateway.
 
@@ -154,10 +154,10 @@ Now, connect on OCI web-console with a admin account. Open the Cloud Shell and r
 This script will automatically create the following rules for you:
 
 1. Dynamic Group, named OCI360_DG with the simple rule include your own machine OCID:
-      1. Name: OCI360_DG
-      2. Description: Group to handle oci-cli calls from the host of OCI360.
-      3. Rule:
-         - instance.id = 'ocid1.instance.oc1.iad.xxx' (Your Compute OCID)
+   1. Name: OCI360_DG
+   2. Description: Group to handle oci-cli calls from the host of OCI360.
+   3. Rule:
+      - instance.id = 'ocid1.instance.oc1.iad.xxx' (Your Compute OCID)
 2. Policy, named OCI360_Policy with the simple rule include your own machine OCID:
    1. Name: OCI360_Policy
    2. Description: Policy to handle oci-cli calls from the host of OCI360.
@@ -181,6 +181,8 @@ Expected output:
 ```
 
 ### 3.2 API Key method
+
+**Skip this section if you configure the oci-cli using section 3.1 (instance principal method).**
 
 For this option, check this article that will show how to create a readonly user for your tenancy: [https://www.dbarj.com.br/en/2018/09/creating-a-read-only-user-in-oracle-cloud-infrastructure/](https://www.dbarj.com.br/en/2018/09/creating-a-read-only-user-in-oracle-cloud-infrastructure/)
 
