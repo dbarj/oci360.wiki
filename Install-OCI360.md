@@ -13,6 +13,7 @@ Index:
 - [Installation Steps](#installation-steps)
   - [1. Mount the Attached Block Volume Disk in the new compute](#1-mount-the-attached-block-volume-disk-in-the-new-compute)
   - [2. Run the OCI360 installation script](#2-run-the-oci360-installation-script)
+    - [Optional (change base directory):](#optional-change-base-directory)
   - [3. Setup oci-cli](#3-setup-oci-cli)
     - [3.1 Instance_principal method (Recommended)](#31-instance_principal-method-recommended)
     - [3.2 API Key method](#32-api-key-method)
@@ -121,6 +122,14 @@ Connect as ROOT and run:
 ```
 
 This step will take about 30-40 minutes. It will download docker images for ol-slim, get Oracle 18cXE edition RPM, setup the database, config the OCI360 tool and finally deploy another container for the apache https access. You can monitor the steps opening another session and checking the OS processes.
+
+### Optional (change base directory):
+
+By default, the OCI360 base directory will be "/u01". If you want to use a different folder, run the following export command **before** calling de setup script above:
+
+```sh
+[ROOT]# export OCI360_ROOT_DIR='/u02'
+```
 
 ## 3. Setup oci-cli
 

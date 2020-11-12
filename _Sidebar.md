@@ -3,6 +3,8 @@
 - [Sample Sections](Sample-Sections)
  ### Deploying OCI360 application
 - [Install OCI360](Install-OCI360)
+- [Upgrade OCI360](Upgrade-OCI360)
+- [Remove OCI360](Remove-OCI360)
  ### Database
 - [Database Requirements](Database-Requirements)
 - [DB User Privileges](DB-User-Privileges)
