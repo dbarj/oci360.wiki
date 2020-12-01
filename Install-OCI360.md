@@ -234,7 +234,7 @@ Before running it for the first time, create an auto-execution entry in you cron
 ```sh
 [OCI360]$ crontab -l > mycron
 no crontab for oci360
-[OCI360]$ echo '00 */6 * * * docker exec -it --user oci360 oci360-tool bash /u01/oci360_tool/scripts/oci360_run.sh' >> mycron
+[OCI360]$ echo '00 */6 * * * docker exec --user oci360 oci360-tool bash /u01/oci360_tool/scripts/oci360_run.sh' >> mycron
 [OCI360]$ crontab mycron
 [OCI360]$ rm -f mycron
 ```
@@ -243,7 +243,7 @@ Checking..
 
 ```sh
 [OCI360]$ crontab -l
-00 */6 * * * docker exec -it --user oci360 oci360-tool bash /u01/oci360_tool/scripts/oci360_run.sh
+00 */6 * * * docker exec --user oci360 oci360-tool bash /u01/oci360_tool/scripts/oci360_run.sh
 ```
 
 # Optional Steps
