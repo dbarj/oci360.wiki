@@ -176,7 +176,7 @@ Create the directory for the ORACLE_HOME and unzip it.
 Change the response file with the correct values:
 
 ```sh
-[ORACLE]$ vi /u01/oracle/product/19c/install/response/clientsetup.rsp
+[ORACLE]$ vi /u01/oracle/database/product/19c/install/response/clientsetup.rsp
 ...
 UNIX_GROUP_NAME=oinstall
 INVENTORY_LOCATION=/u01/oracle/oraInventory
